@@ -1,0 +1,615 @@
+/* Pages are A5: a comfortable size on a phone screen and on paper. */
+@page {
+  size: 148mm 210mm;
+  margin: 0;
+}
+
+.pr {
+  --script: var(--font-script), cursive;
+  color: #4a1220;
+  font-size: 11pt;
+  line-height: 1.5;
+  text-align: center;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.pr h1,
+.pr h2,
+.pr h3,
+.pr h4,
+.pr p,
+.pr figure,
+.pr ul {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+
+.pr a {
+  color: inherit;
+}
+
+.pr-page {
+  position: relative;
+  width: 148mm;
+  /* A hair under the sheet, so rounding never spills onto a blank page. */
+  height: 209.7mm;
+  margin-inline: auto;
+  overflow: hidden;
+  break-after: page;
+}
+
+.pr-page:last-child {
+  break-after: auto;
+}
+
+.pr-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- cover ---------- */
+
+.pr-cover {
+  color: #fff3d4;
+  text-shadow: 0 0.4mm 3mm #12041f, 0 0 1mm #12041f;
+}
+
+.pr-toran {
+  position: absolute;
+  top: -4mm;
+  left: 0;
+  width: 100%;
+  height: 46mm;
+  object-fit: cover;
+  object-position: top;
+}
+
+.pr-cover-words {
+  position: absolute;
+  inset: 40mm 8mm auto;
+}
+
+.pr-cover h1 {
+  margin-block: 3mm;
+  font-family: var(--script);
+  /* Long names shrink to stay on one line. */
+  font-size: min(60pt, calc(560pt / var(--name-length)));
+  line-height: 1.15;
+  color: #ffe6a8;
+}
+
+.pr-cover h1 span,
+.pr-cover h1 small {
+  display: block;
+}
+
+.pr-cover h1 small {
+  font-size: 0.5em;
+}
+
+.pr-cover-date {
+  padding-top: 3mm;
+  font-size: 14pt;
+}
+
+.pr-blessing {
+  font-family: var(--font-devanagari), serif;
+  color: #ffe6a8;
+}
+
+/* ---------- ivory pages ---------- */
+
+.pr-paper {
+  padding: 16mm 14mm 0;
+  background: #fbf0da;
+}
+
+.pr-paper::after {
+  content: '';
+  position: absolute;
+  inset: 5mm;
+  border: 0.5mm solid #b8863b;
+  outline: 0.2mm solid #b8863b;
+  outline-offset: 1.2mm;
+  pointer-events: none;
+}
+
+/* The flowers sit behind the words: their boxes are not see-through. */
+.pr-paper > :not(img) {
+  position: relative;
+  z-index: 1;
+}
+
+.pr-flowers {
+  position: absolute;
+  top: 0;
+  width: 38mm;
+}
+
+.pr-flowers-left {
+  left: 0;
+  scale: 1 -1;
+}
+
+.pr-flowers-right {
+  right: 0;
+  scale: -1 -1;
+}
+
+.pr-hosts {
+  padding-top: 12mm;
+  color: #8c1c28;
+  font-size: 13pt;
+}
+
+.pr h2 {
+  font-family: var(--script);
+  font-size: min(38pt, calc(380pt / var(--name-length)));
+  line-height: 1.3;
+  color: #8c1c28;
+}
+
+.pr-family {
+  font-size: 9.5pt;
+}
+
+.pr-date {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5mm;
+  margin-block: 6mm 3mm;
+}
+
+.pr-date strong {
+  border-inline: 0.3mm solid #b8863b;
+  padding-inline: 5mm;
+  font-weight: 400;
+  font-size: 26pt;
+}
+
+.pr-couple {
+  position: absolute;
+  bottom: 7mm;
+  left: 50%;
+  height: 82mm;
+  translate: -50% 0;
+}
+
+.pr h3 {
+  color: #8c1c28;
+  font-size: 20pt;
+  line-height: 1.25;
+}
+
+/* ---------- ceremonies ---------- */
+
+.pr-events ul {
+  display: grid;
+  gap: 2.5mm;
+  margin-top: 6mm;
+  list-style: none;
+  text-align: left;
+}
+
+.pr-events li {
+  display: grid;
+  grid-template-columns: 29mm 1fr;
+  align-items: center;
+  gap: 5mm;
+}
+
+.pr-events li img {
+  width: 29mm;
+  height: 29mm;
+  object-fit: contain;
+}
+
+.pr-events h4 {
+  color: #8c1c28;
+  font-size: 14pt;
+  line-height: 1.3;
+}
+
+.pr-events li p {
+  font-size: 10pt;
+  line-height: 1.4;
+}
+
+.pr-dress {
+  color: #8c1c28;
+}
+
+.pr-elephant {
+  position: absolute;
+  bottom: 12mm;
+  left: 50%;
+  width: 80mm;
+  translate: -50% 0;
+}
+
+/* ---------- photos ---------- */
+
+.pr-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5mm;
+  margin-top: 8mm;
+}
+
+.pr-photos img {
+  width: 100%;
+  height: 72mm;
+  border: 0.4mm solid #b8863b;
+  border-radius: 30mm 30mm 2mm 2mm;
+  object-fit: cover;
+}
+
+.pr-photos figcaption {
+  font-size: 9.5pt;
+}
+
+.pr-photos-1 {
+  grid-template-columns: 1fr;
+}
+
+.pr-photos-1 img {
+  height: 150mm;
+  border-radius: 58mm 58mm 3mm 3mm;
+}
+
+.pr-photos-2 img {
+  height: 120mm;
+}
+
+/* ---------- venue and link ---------- */
+
+.pr-card {
+  position: absolute;
+  inset: 30mm 16mm auto;
+  border-radius: 55mm 55mm 4mm 4mm;
+  padding: 18mm 7mm 8mm;
+  background: #fbf0da;
+  box-shadow: inset 0 0 0 2mm #fbf0da, inset 0 0 0 2.5mm #b8863b;
+}
+
+.pr-code {
+  width: 40mm;
+  margin: 6mm auto 2mm;
+}
+
+.pr-code svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pr-link {
+  font-size: 8.5pt;
+  overflow-wrap: anywhere;
+}
+
+.pr-pin {
+  margin-block: 1mm 3mm;
+  color: #8c1c28;
+  font-size: 16pt;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Floral Garden ---------- */
+
+.pr-floral {
+  --script: var(--font-garden-script), cursive;
+  color: #2f4a3a;
+  font-family: var(--font-garden), Georgia, serif;
+  font-size: 10.5pt;
+}
+
+.pr-floral .pr-paper {
+  background: #fffdf8;
+}
+
+.pr-floral .pr-paper::after {
+  border-color: #8fa584;
+  outline-color: #8fa584;
+}
+
+.pr-floral h2,
+.pr-floral h3,
+.pr-floral h4,
+.pr-floral .pr-hosts,
+.pr-floral .pr-dress,
+.pr-floral .pr-pin {
+  color: #a5365a;
+}
+
+.pr-floral h2 {
+  font-size: min(32pt, calc(320pt / var(--name-length)));
+}
+
+.pr-floral .pr-cover {
+  color: #2f4a3a;
+  text-shadow: 0 0 2mm #fff, 0 0 5mm #fff;
+}
+
+.pr-floral .pr-cover h1 {
+  color: #a5365a;
+  font-size: min(48pt, calc(430pt / var(--name-length)));
+}
+
+.pr-floral .pr-blessing {
+  color: #6f5b9e;
+}
+
+.pr-floral .pr-date strong,
+.pr-floral .pr-photos img {
+  border-color: #8fa584;
+}
+
+.pr-floral .pr-card {
+  background: #fffdf8;
+  box-shadow: inset 0 0 0 2mm #fffdf8, inset 0 0 0 2.5mm #8fa584;
+}
+
+/* The whole canopy hangs at the sides, and a soft light keeps the words clear of the painting. */
+.pr-floral .pr-toran {
+  height: auto;
+}
+
+.pr-floral .pr-cover-words {
+  inset: 30mm 12mm auto;
+  padding-block: 4mm 10mm;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.92) 55%, transparent);
+}
+
+.pr-floral .pr-cover p {
+  font-size: 13pt;
+}
+
+.pr-floral .pr-elephant {
+  width: 56mm;
+}
+
+/* ---------- Balloon Party ---------- */
+
+.pr-party {
+  color: #23305a;
+  font-family: var(--font-party-body), sans-serif;
+  font-weight: 600;
+}
+
+.pr-party h1,
+.pr-party h2,
+.pr-party h3,
+.pr-party .pr-hosts,
+.pr-party .pr-pin {
+  font-family: var(--font-party), sans-serif;
+  font-weight: 800;
+}
+
+.pr-party h2,
+.pr-party h3,
+.pr-party .pr-pin {
+  color: #e8493b;
+}
+
+.pr-party .pr-paper {
+  background: #fff9f0;
+}
+
+.pr-party .pr-paper::after {
+  border-color: #ffc93c;
+  border-radius: 8mm;
+  outline: 0;
+  border-width: 1.5mm;
+}
+
+.pr-party .pr-cover {
+  color: #23305a;
+  text-shadow: none;
+}
+
+.pr-party .pr-toran {
+  top: -1mm;
+  height: auto;
+}
+
+.pr-party .pr-cover-words {
+  inset: 30mm 8mm auto;
+}
+
+.pr-party .pr-cover h1 {
+  margin-block: 0;
+  color: #6a4c9c;
+  font-family: var(--font-party), sans-serif;
+  font-size: min(54pt, calc(480pt / var(--name-length)));
+  line-height: 1.2;
+}
+
+.pr-party .pr-cover p {
+  font-size: 13pt;
+}
+
+.pr-party .pr-cover .pr-age {
+  color: #e8493b;
+  font-family: var(--font-party), sans-serif;
+  font-weight: 800;
+  font-size: 86pt;
+  line-height: 1;
+}
+
+.pr-hot-air {
+  position: absolute;
+  bottom: 7mm;
+  left: 50%;
+  height: 96mm;
+  translate: -50% 0;
+}
+
+.pr-friends {
+  display: block;
+  width: 108mm;
+  margin: 0 auto 3mm;
+}
+
+.pr-party .pr-hosts {
+  padding-top: 0;
+  color: #6a4c9c;
+  font-size: 16pt;
+}
+
+.pr-party h2 {
+  font-size: min(26pt, calc(340pt / var(--name-length)));
+}
+
+.pr-party .pr-date strong {
+  border-color: #ffc93c;
+  color: #6a4c9c;
+  font-family: var(--font-party), sans-serif;
+  font-weight: 800;
+}
+
+.pr-party .pr-dress {
+  color: #6a4c9c;
+}
+
+.pr-gifts {
+  position: absolute;
+  bottom: 11mm;
+  left: 50%;
+  width: 70mm;
+  translate: -50% 0;
+}
+
+.pr-party .pr-photos img {
+  border: 1.5mm solid #7fd1b9;
+  border-radius: 8mm;
+}
+
+.pr-party .pr-card {
+  border-radius: 10mm;
+  padding-top: 10mm;
+  background: #fff9f0;
+  box-shadow: inset 0 0 0 1.5mm #ffc93c;
+}
+
+/* ---------- Godh Bharai ---------- */
+
+.pr-shower {
+  color: #3d2a17;
+  font-family: var(--font-festive-body), sans-serif;
+}
+
+.pr-shower h1,
+.pr-shower h2,
+.pr-shower h3,
+.pr-shower .pr-hosts,
+.pr-shower .pr-blessing {
+  font-family: var(--font-festive), Georgia, serif;
+}
+
+.pr-shower h2,
+.pr-shower h3,
+.pr-shower .pr-pin {
+  color: #a8231c;
+}
+
+.pr-shower .pr-paper {
+  background: #fff8ea;
+}
+
+.pr-shower .pr-paper::after {
+  border-color: #c9962f;
+  outline-color: #c9962f;
+}
+
+.pr-shower .pr-cover {
+  color: #3d2a17;
+  text-shadow: 0 0 2mm #fff6e4, 0 0 5mm #fff6e4;
+}
+
+.pr-shower .pr-toran {
+  top: -1mm;
+  height: auto;
+}
+
+.pr-shower .pr-cover-words {
+  inset: 34mm 14mm auto;
+}
+
+.pr-shower .pr-blessing {
+  color: #0f545c;
+}
+
+.pr-shower .pr-cover h1 {
+  margin-block: 1mm;
+  color: #2f5a38;
+  font-family: var(--font-festive), Georgia, serif;
+  font-size: min(28pt, calc(280pt / var(--name-length)));
+}
+
+.pr-shower .pr-cover h1 strong {
+  display: block;
+  color: #a8231c;
+  font-weight: 400;
+  font-size: 36pt;
+  line-height: 1.35;
+}
+
+.pr-shower .pr-cover-date {
+  padding-top: 0;
+  font-size: 13pt;
+}
+
+.pr-seat {
+  position: absolute;
+  bottom: 6mm;
+  left: 50%;
+  height: 112mm;
+  translate: -50% 0;
+}
+
+.pr-shower .pr-hosts {
+  color: #0f545c;
+  padding-top: 0;
+  font-size: 15pt;
+}
+
+.pr-shower h2 {
+  font-size: min(30pt, calc(300pt / var(--name-length)));
+}
+
+.pr-shower .pr-date {
+  margin-block: 4mm 2mm;
+}
+
+.pr-shower .pr-date strong {
+  border-color: #c9962f;
+  color: #a8231c;
+}
+
+.pr-shower .pr-dress {
+  color: #2f5a38;
+}
+
+.pr-lap {
+  position: absolute;
+  bottom: 8mm;
+  left: 50%;
+  height: 112mm;
+  translate: -50% 0;
+}
+
+.pr-shower .pr-photos img {
+  border-color: #c9962f;
+}
+
+.pr-shower .pr-card {
+  background: #fff8ea;
+  box-shadow: inset 0 0 0 2mm #fff8ea, inset 0 0 0 2.5mm #c9962f;
+}

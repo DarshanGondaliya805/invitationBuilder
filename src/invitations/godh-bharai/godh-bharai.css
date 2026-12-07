@@ -1,0 +1,777 @@
+/* Godh Bharai: a haveli courtyard from a marigold morning to lamp-lit evening. */
+
+.gs {
+  --col: min(100vw, 480px);
+  --leaf: #2f5a38;
+  --marigold: #f29f05;
+  --kumkum: #a8231c;
+  --teal: #0f545c;
+  --ivory: #fff8ea;
+  --peach: #fbdfc4;
+  --display: var(--font-festive), Georgia, serif;
+
+  color: #3d2a17;
+  font-family: var(--font-festive-body), sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.gs h1,
+.gs h2,
+.gs h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.gs img {
+  display: block;
+  max-width: 100%;
+}
+
+.gs ol,
+.gs ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gs :focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.gs-backdrop {
+  position: fixed;
+  inset: -50px;
+  display: none;
+  background-position: center;
+  background-size: cover;
+  filter: blur(30px) saturate(1.2) brightness(0.8);
+}
+
+@media (min-width: 520px) {
+  .gs-backdrop {
+    display: block;
+  }
+}
+
+.gs-page {
+  position: relative;
+  max-width: 480px;
+  margin-inline: auto;
+  overflow-x: clip;
+  background: var(--ivory);
+  box-shadow: 0 0 80px rgb(61 42 23 / 0.45);
+}
+
+.gs-section {
+  position: relative;
+  padding: 72px 22px;
+}
+
+.gs .gs-title {
+  max-width: 14ch;
+  margin-inline: auto;
+  margin-bottom: 14px;
+  color: var(--kumkum);
+  font-size: calc(var(--col) * 0.082);
+}
+
+.gs-button {
+  display: inline-block;
+  margin-top: 18px;
+  border: 2px solid #f6cf72;
+  border-radius: 999px;
+  padding: 11px 30px;
+  background: var(--kumkum);
+  color: #fff3d6;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgb(168 35 28 / 0.35);
+  cursor: pointer;
+}
+
+.gs-button:disabled {
+  opacity: 0.6;
+}
+
+.gs-link {
+  margin-top: 14px;
+  border: 0;
+  background: none;
+  color: var(--kumkum);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- flower curtain ---------- */
+
+.gs-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  width: var(--col);
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+/* Deep green behind, so each string of flowers stands out on its own. */
+.gs-gate-wall {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, #3f7049, #163321);
+}
+
+.gs-curtain {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+/* One string of ruffled marigolds on a thread, with a leaf between each pair. */
+.gs-string {
+  --deep: #e67600;
+  --light: #ffb21c;
+  position: relative;
+  flex: 1;
+  transform-origin: 50% 0;
+  filter: drop-shadow(3px 5px 4px rgb(0 0 0 / 0.45));
+  animation: gs-sway 3.6s ease-in-out calc(var(--order) * -0.55s) infinite alternate;
+}
+
+.gs-string:nth-child(even) {
+  --deep: #eea000;
+  --light: #ffd53d;
+}
+
+.gs-string::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--order) * -17px) 0 0;
+  background:
+    radial-gradient(circle 13px at 50% 17px, var(--deep) 0 3px, var(--light) 4px 7px, var(--deep) 8px, var(--light) 10px 12px, transparent 13px),
+    radial-gradient(ellipse 13px 5px at 50% 37px, #7fae4a 92%, transparent),
+    linear-gradient(90deg, transparent calc(50% - 1px), #c9a25a 0 calc(50% + 1px), transparent 0);
+  background-size: 100% 44px;
+}
+
+/* A white jasmine bud tied here and there. */
+.gs-string i {
+  position: absolute;
+  top: calc(12% + (var(--order) * 23%) / 4);
+  left: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(#fff 45%, #eadfbb);
+}
+
+.gs-tag {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(82%, 340px);
+  translate: -50% -50%;
+  border-radius: 160px 160px 22px 22px;
+  padding: 52px 20px 30px;
+  background: var(--ivory);
+  box-shadow: 0 0 0 5px var(--ivory), 0 0 0 8px var(--marigold), 0 24px 50px rgb(61 42 23 / 0.5);
+}
+
+.gs-tag-name {
+  color: var(--leaf);
+  font-family: var(--display);
+  font-size: min(1.9rem, calc(var(--col) * 0.85 / var(--name-length)));
+}
+
+.gs-tag-ceremony {
+  color: var(--kumkum);
+  font-family: var(--display);
+  font-size: calc(var(--col) * 0.095);
+  line-height: 1.4;
+}
+
+/* ---------- hero ---------- */
+
+.gs-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 620px;
+  overflow: hidden;
+}
+
+.gs-hero-court {
+  position: absolute;
+  inset: 0;
+}
+
+.gs .gs-hero-painting {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.gs .gs-toran {
+  position: absolute;
+  top: -6px;
+  left: -2%;
+  z-index: 1;
+  width: 104%;
+  max-width: none;
+  height: auto;
+}
+
+.gs-hero-words {
+  position: relative;
+  padding: calc(var(--col) * 0.25) 36px 0;
+  text-shadow: 0 0 10px #fff6e4, 0 0 22px #fff6e4;
+}
+
+.gs-blessing {
+  color: var(--teal);
+  font-family: var(--display);
+}
+
+.gs-name,
+.gs-ceremony {
+  display: block;
+}
+
+.gs-name {
+  color: var(--leaf);
+  font-size: min(2.1rem, calc(var(--col) * 0.9 / var(--name-length)));
+}
+
+.gs-ceremony {
+  color: var(--kumkum);
+  font-size: calc(var(--col) * 0.115);
+}
+
+.gs-hero-date {
+  margin-top: 2px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.gs-seat {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.gs-swing-in {
+  position: absolute;
+  inset: 0 0 36px;
+  transform-origin: 50% -40%;
+}
+
+.gs .gs-swing {
+  width: auto;
+  height: 100%;
+  margin-inline: auto;
+  transform-origin: 50% 0;
+  animation: gs-swing 4.2s ease-in-out infinite alternate;
+}
+
+.gs-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  translate: -50% 0;
+  border-radius: 999px;
+  padding: 2px 18px;
+  background: rgb(255 248 234 / 0.92);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* ---------- invitation ---------- */
+
+.gs-invite {
+  padding-inline: 18px;
+  background: var(--leaf);
+}
+
+/* A temple-arch top, edged in gold. */
+.gs-paper {
+  border-radius: 200px 200px 18px 18px;
+  padding: 62px 18px 34px;
+  background: var(--ivory);
+  box-shadow: inset 0 0 0 7px var(--ivory), inset 0 0 0 9px #c9962f, 0 20px 40px rgb(0 0 0 / 0.3);
+}
+
+.gs-hosts {
+  max-width: 20ch;
+  margin-inline: auto;
+  color: var(--teal);
+  font-family: var(--display);
+  font-size: 1.25rem;
+}
+
+.gs .gs-paper h2 {
+  color: var(--kumkum);
+  font-size: min(2.6rem, calc(var(--col) * 0.95 / var(--name-length)));
+}
+
+.gs-with {
+  color: var(--kumkum);
+}
+
+.gs-date {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-block: 18px 6px;
+}
+
+.gs-date span {
+  width: 6.5em;
+}
+
+.gs-date strong {
+  display: grid;
+  place-content: center;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px double #f6cf72;
+  background: var(--kumkum);
+  color: #fff3d6;
+  font: 400 2.4rem var(--display);
+}
+
+.gs-time {
+  font-family: var(--display);
+  font-size: 1.3rem;
+}
+
+.gs-dress {
+  color: var(--leaf);
+  font-weight: 600;
+}
+
+/* ---------- filling the lap ---------- */
+
+.gs-lap {
+  background: radial-gradient(circle at 50% 45%, #fff3d6, var(--peach));
+  transition: background-color 0.8s;
+}
+
+.gs-godh {
+  position: relative;
+  width: 100%;
+  margin-top: 14px;
+}
+
+.gs .gs-godh > img:first-of-type {
+  width: 100%;
+  height: auto;
+}
+
+.gs .gs-gift {
+  position: absolute;
+  height: auto;
+  translate: -50% -50%;
+  filter: drop-shadow(0 5px 5px rgb(61 20 10 / 0.5));
+  animation: gs-drop 0.8s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+.gs-thali {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.gs-thali button {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 4px;
+  border: 2px solid #c9962f;
+  border-radius: 18px;
+  padding: 10px 4px 6px;
+  background: var(--ivory);
+  color: inherit;
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: scale 0.2s, opacity 0.3s;
+}
+
+.gs-thali button:active {
+  scale: 0.95;
+}
+
+.gs-thali button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.gs .gs-thali img {
+  width: 100%;
+  height: 56px;
+  object-fit: contain;
+}
+
+/* ---------- story windows ---------- */
+
+.gs .gs-story ol {
+  display: grid;
+  gap: 52px;
+  margin-top: 26px;
+}
+
+.gs-window {
+  width: 82%;
+  margin: 0 auto 14px;
+  border: 6px solid var(--teal);
+  border-radius: 200px 200px 14px 14px;
+  outline: 2px solid #c9962f;
+  outline-offset: 5px;
+  overflow: hidden;
+}
+
+.gs .gs-window img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.gs-when {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.gs h3 {
+  color: var(--kumkum);
+  font-size: 1.4rem;
+}
+
+/* ---------- cradle and countdown ---------- */
+
+.gs-countdown {
+  background: var(--peach);
+}
+
+.gs .gs-cradle {
+  width: 82%;
+  height: auto;
+  margin: 10px auto 22px;
+  transform-origin: 50% 8%;
+  animation: gs-rock 3.4s ease-in-out infinite alternate;
+}
+
+.gs-diyas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+/* Each number sits in the bowl of a little lamp. */
+.gs-diyas p {
+  display: grid;
+  place-content: center;
+  aspect-ratio: 4 / 5;
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  background: var(--teal);
+  color: #fff3d6;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.gs-diyas strong {
+  color: #ffcf5c;
+  font: 400 1.7rem var(--display);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- photos ---------- */
+
+.gs .gs-gallery ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.gs .gs-gallery ul.is-single {
+  grid-template-columns: 84%;
+  justify-content: center;
+}
+
+.gs .gs-gallery img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border: 4px solid var(--teal);
+  border-radius: 100px 100px 12px 12px;
+  object-fit: cover;
+}
+
+/* ---------- reply ---------- */
+
+.gs-reply {
+  background: var(--peach);
+}
+
+.gs-note {
+  margin-top: 22px;
+  border-radius: 22px;
+  padding: 26px 20px;
+  background: var(--ivory);
+  box-shadow: 0 18px 40px rgb(168 35 28 / 0.18);
+}
+
+.gs-field {
+  display: block;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.gs-field input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  border: 1.5px solid #c9962f;
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.gs-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 0 14px;
+  border: 0;
+  padding: 0;
+}
+
+.gs-choice legend {
+  margin-bottom: 4px;
+}
+
+.gs-choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.gs-choice span {
+  display: block;
+  border: 1.5px solid #c9962f;
+  border-radius: 12px;
+  padding: 10px 6px;
+  cursor: pointer;
+}
+
+.gs-choice input:checked + span {
+  border-color: var(--leaf);
+  background: var(--leaf);
+  color: #fff;
+}
+
+.gs-choice input:focus-visible + span {
+  outline: 3px solid var(--teal);
+  outline-offset: 2px;
+}
+
+/* ---------- venue and finale ---------- */
+
+.gs-venue {
+  padding-bottom: 56px;
+}
+
+.gs-finale {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #0c2f4a;
+  color: #fff3d6;
+}
+
+.gs .gs-finale > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+.gs-finale-words {
+  position: relative;
+  padding: 56px 20px 90px;
+  text-shadow: 0 1px 10px #061b2d, 0 0 4px #061b2d;
+}
+
+.gs .gs-finale .gs-title {
+  color: #ffcf5c;
+}
+
+.gs-finale .gs-button {
+  text-shadow: none;
+}
+
+/* ---------- petals and music ---------- */
+
+.gs-petals {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.gs-music {
+  position: fixed;
+  right: max(12px, calc(50% - 228px));
+  bottom: 12px;
+  z-index: 41;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  width: 46px;
+  height: 46px;
+  border: 2px solid #f6cf72;
+  border-radius: 50%;
+  background: var(--kumkum);
+  cursor: pointer;
+}
+
+.gs-music i {
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: #fff3d6;
+}
+
+.gs-music.is-playing i {
+  animation: gs-bars 0.9s ease-in-out infinite alternate;
+}
+
+.gs-music i:nth-child(2) {
+  animation-delay: -0.45s;
+}
+
+/* ---------- movement ---------- */
+
+@keyframes gs-sway {
+  from {
+    rotate: -0.7deg;
+  }
+  to {
+    rotate: 0.7deg;
+  }
+}
+
+@keyframes gs-swing {
+  from {
+    rotate: -2.4deg;
+  }
+  to {
+    rotate: 2.4deg;
+  }
+}
+
+@keyframes gs-rock {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+
+/* A gift rises from the thali below and settles in her lap. */
+@keyframes gs-drop {
+  from {
+    opacity: 0;
+    transform: translateY(180px) scale(1.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gs-bars {
+  to {
+    height: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gs *,
+  .gs *::before,
+  .gs *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- depth, light and ornament ---------- */
+
+.gs-hero-court {
+  scale: 1.06;
+}
+
+.gs-hint {
+  bottom: 52px;
+}
+
+.gs-invite {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.gs-mandala {
+  top: -40px;
+  z-index: -1;
+  width: 150%;
+  color: #f2c14e;
+  opacity: 0.55;
+}
+
+.gs-halo {
+  top: 38%;
+  width: 118%;
+  translate: -50% -50%;
+  color: #c9962f;
+  opacity: 0.4;
+}
+
+.gs .gs-godh > img:first-of-type {
+  position: relative;
+  width: 100%;
+}
+
+.gs-countdown {
+  isolation: isolate;
+}
+
+.gs-countdown > .x-glow {
+  z-index: -1;
+}
+
+.gs-paper .x-scratch {
+  max-width: 300px;
+}
+
+/* Longer lines in Hindi and Gujarati must not touch the gold border. */
+.gs-paper {
+  padding-inline: 28px;
+}

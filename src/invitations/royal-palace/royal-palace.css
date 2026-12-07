@@ -1,0 +1,1381 @@
+/* Royal Palace: one evening, from sunset at the doors to fireworks at night. */
+
+.rp {
+  /* The invitation is made for a phone. Bigger screens show that same column over a soft backdrop. */
+  --col: min(100vw, 480px);
+  --indigo: #17143f;
+  --sindoor: #8c1c28;
+  --maroon: #4a0c18;
+  --gold: #d8a84e;
+  --gold-light: #ffe6a8;
+  --ivory: #fbf0da;
+  --ink: #4a1220;
+  --script: var(--font-script), 'Segoe Script', cursive;
+  --hindi: var(--font-devanagari), serif;
+
+  color: var(--ivory);
+  text-align: center;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.rp h1,
+.rp h2,
+.rp h3 {
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.rp img {
+  display: block;
+  max-width: 100%;
+}
+
+.rp ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp :focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.rp-backdrop {
+  position: fixed;
+  inset: -50px;
+  display: none;
+  background-position: center;
+  background-size: cover;
+  filter: blur(30px) brightness(0.4) saturate(1.2);
+}
+
+@media (min-width: 520px) {
+  .rp-backdrop {
+    display: block;
+  }
+}
+
+.rp-page {
+  position: relative;
+  max-width: 480px;
+  margin-inline: auto;
+  overflow-x: clip;
+  background: var(--indigo);
+  box-shadow: 0 0 90px rgb(0 0 0 / 0.6);
+}
+
+.rp-section {
+  position: relative;
+  padding: 90px 22px;
+}
+
+.rp-title {
+  position: relative;
+  max-width: 15ch;
+  margin-inline: auto;
+  color: var(--gold-light);
+  font-size: calc(var(--col) * 0.09);
+  line-height: 1.22;
+}
+
+/* A small gold flourish closes every heading. */
+.rp-title::after {
+  content: '';
+  display: block;
+  width: 150px;
+  height: 16px;
+  margin: 12px auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 16' fill='none' stroke='%23d8a84e'%3E%3Cpath d='M4 8h50c7 0 8-5 13-5M146 8H96c-7 0-8-5-13-5M54 8c7 0 8 5 13 5M96 8c-7 0-8 5-13 5'/%3E%3Cpath d='M75 1l7 7-7 7-7-7z' fill='%23d8a84e'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.rp-subtitle {
+  position: relative;
+  margin-top: 8px;
+  opacity: 0.85;
+}
+
+/* Gold foil with a slow gleam passing over it. */
+.rp-foil {
+  background: linear-gradient(100deg, #e6b552, #fff0bd 20%, #eabb5c 40%, #fffae4 55%, #e2ac48 75%, #e6b552)
+    0 0 / 220% 100%;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 1px rgb(45 8 30 / 0.8)) drop-shadow(0 0 16px rgb(45 8 45 / 0.6));
+  animation: rp-gleam 7s linear infinite;
+}
+
+.rp-button {
+  display: inline-block;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 36px;
+  background: linear-gradient(180deg, #fff0bd, #d8a84e);
+  box-shadow: 0 0 0 1px #8a5a17, 0 0 0 4px rgb(255 230 168 / 0.3), 0 12px 26px rgb(0 0 0 / 0.35);
+  color: var(--ink);
+  text-decoration: none;
+  text-shadow: none;
+  cursor: pointer;
+  transition: scale 0.15s;
+}
+
+.rp-button:active {
+  scale: 0.96;
+}
+
+/* ---------- doors ---------- */
+
+.rp-gate {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - var(--col) / 2);
+  z-index: 40;
+  width: var(--col);
+  overflow: hidden;
+}
+
+.rp-doors {
+  position: absolute;
+  inset: 0;
+  perspective: 1300px;
+}
+
+.rp-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+  background-color: var(--maroon);
+  background-size: cover;
+  backface-visibility: hidden;
+}
+
+.rp-door-left {
+  left: 0;
+  background-position: right center;
+  transform-origin: left center;
+}
+
+.rp-door-right {
+  right: 0;
+  background-position: left center;
+  transform-origin: right center;
+}
+
+.rp-door-shade {
+  position: absolute;
+  inset: 0;
+  background: #12030a;
+  opacity: 0;
+}
+
+.rp-gate-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(22 2 10 / 0.92) 8%, rgb(22 2 10 / 0.7) 22%, transparent 34% 70%, rgb(22 2 10 / 0.85) 90%),
+    radial-gradient(ellipse 75% 34% at 50% 50%, rgb(255 196 100 / 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+.rp-gate-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 3px);
+  width: 6px;
+  background: linear-gradient(180deg, transparent, #fff3c4 18% 82%, transparent);
+  box-shadow: 0 0 40px 18px rgb(255 204 110 / 0.8);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rp-gate-words {
+  position: absolute;
+  right: 0;
+  left: 0;
+  padding-inline: 18px;
+  text-shadow: 0 2px 8px #1a0308;
+}
+
+.rp-gate-top {
+  top: max(6svh, 24px);
+}
+
+.rp-gate-names {
+  color: var(--gold-light);
+  font-family: var(--script);
+  font-size: min(calc(var(--col) * 0.14), calc(var(--col) * 1.6 / var(--name-length)));
+  line-height: 1.3;
+}
+
+.rp-gate-names span {
+  font-size: 0.75em;
+}
+
+.rp-gate-bottom {
+  bottom: max(7svh, 30px);
+  color: var(--gold-light);
+}
+
+.rp-gate-bottom span {
+  display: inline-block;
+  animation: rp-breathe 2.2s ease-in-out infinite;
+}
+
+.rp-seal {
+  --seal: calc(var(--col) * 0.38);
+  position: absolute;
+  top: calc(50% - var(--seal) / 2);
+  left: calc(50% - var(--seal) / 2);
+  width: var(--seal);
+  height: var(--seal);
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.rp-seal-wave {
+  position: absolute;
+  inset: 4px;
+  border: 2px solid var(--gold-light);
+  border-radius: 50%;
+}
+
+.rp-seal-core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, rgb(255 246 205 / 0.9), transparent 38%),
+    radial-gradient(circle, #e9bd62 0 55%, #8a5a17 58%, #f9dc93 61% 65%, #9c681b 68%, #e6b85e);
+  animation: rp-glow 2.4s ease-in-out infinite;
+}
+
+.rp-seal-core::before {
+  content: '';
+  position: absolute;
+  inset: 11%;
+  border: 3px dotted rgb(110 62 8 / 0.7);
+  border-radius: 50%;
+}
+
+.rp-seal-letters {
+  color: #5a1612;
+  font-family: var(--script);
+  font-size: calc(var(--col) * 0.125);
+  line-height: 1;
+  text-shadow: 0 1px 0 #ffeeb8;
+  -webkit-text-stroke: 0.7px #5a1612;
+}
+
+.rp-seal-letters small {
+  padding-inline: 2px;
+  font-size: 0.65em;
+}
+
+/* ---------- arrival ---------- */
+
+.rp-hero {
+  position: relative;
+  height: max(100svh, 660px);
+  overflow: hidden;
+}
+
+.rp-hero-sky {
+  position: absolute;
+  inset: 0;
+}
+
+.rp-hero .rp-hero-painting {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 80%;
+  transform-origin: 50% 66%;
+}
+
+/* A wide, short window crops the lake rather than lifting the palace into the names. */
+@media (min-width: 520px) and (max-height: 900px) {
+  .rp .rp-hero .rp-hero-painting {
+    object-position: 50% 12%;
+  }
+}
+
+.rp-toran {
+  position: absolute;
+  top: -4px;
+  right: -4%;
+  left: -4%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.rp-toran img {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  transform-origin: 50% 0;
+  filter: drop-shadow(0 8px 10px rgb(20 0 25 / 0.4));
+  animation: rp-breeze 5s ease-in-out infinite alternate;
+}
+
+.rp-hero-words {
+  position: absolute;
+  top: max(10svh, 76px);
+  right: 0;
+  left: 0;
+  z-index: 3;
+  padding-inline: 20px;
+  text-shadow: 0 1px 9px rgb(25 6 40 / 0.9);
+}
+
+.rp-blessing {
+  color: var(--gold-light);
+  font-family: var(--hindi);
+}
+
+.rp h1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: var(--script);
+  font-size: min(calc(var(--col) * 0.26), 11.5svh, calc(var(--col) * 1.9 / var(--name-length)));
+  line-height: 1;
+}
+
+.rp-name {
+  display: block;
+  padding-inline: 0.2em;
+}
+
+.rp-amp {
+  display: block;
+  color: var(--gold-light);
+  margin-block: -0.14em -0.06em;
+  font-size: 0.46em;
+  line-height: 1;
+}
+
+.rp-hero-date {
+  margin-top: 4px;
+}
+
+.rp-corners {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+
+.rp-corner {
+  position: absolute;
+  bottom: -10px;
+  width: 60%;
+}
+
+.rp-corner img {
+  width: 100%;
+  height: auto;
+}
+
+.rp-corner-left {
+  left: -5%;
+}
+
+.rp-corner-right {
+  right: -5%;
+}
+
+.rp-corner-right img {
+  scale: -1 1;
+}
+
+.rp-hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 90px;
+  background: linear-gradient(180deg, transparent, rgb(20 8 36 / 0.85));
+}
+
+.rp-scroll-hint {
+  position: absolute;
+  right: 0;
+  bottom: 14px;
+  left: 0;
+  z-index: 3;
+  color: var(--gold-light);
+  font-size: 0.95rem;
+  background: radial-gradient(ellipse 34% 62% at 50% 55%, rgb(18 4 31 / 0.8), transparent);
+  text-shadow: 0 1px 8px #12041f, 0 0 3px #12041f;
+}
+
+.rp-scroll-hint::after {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin: 0 auto 4px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  animation: rp-nudge 1.4s ease-in-out infinite;
+}
+
+.rp-lanterns {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rp-lanterns i {
+  position: absolute;
+  bottom: 34%;
+  width: var(--size);
+  height: calc(var(--size) * 1.35);
+  border-radius: 48% 48% 24% 24% / 58% 58% 18% 18%;
+  background: radial-gradient(ellipse at 50% 88%, #fff6cc, #ffb347 48%, #d4551f);
+  box-shadow: 0 0 16px 5px rgb(255 158 56 / 0.42);
+  opacity: 0;
+  animation: rp-rise linear infinite;
+}
+
+/* ---------- walking in through the archways ---------- */
+
+.rp-threshold {
+  height: 360svh;
+}
+
+.rp-threshold-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+.rp-court {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse 80% 55% at 50% 44%, #fffdf4, #fbe6c4 42%, #e6ad8a 70%, #7c3552);
+}
+
+/* Slow sun rays behind the couple. */
+.rp-court::before {
+  content: '';
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 200svh;
+  height: 200svh;
+  margin: -100svh 0 0 -100svh;
+  background: repeating-conic-gradient(rgb(255 255 255 / 0.4) 0 5deg, transparent 5deg 15deg);
+  mask-image: radial-gradient(closest-side, #000 8%, transparent 52%);
+  animation: rp-spin 90s linear infinite;
+}
+
+/* Chequered marble, running away to the horizon. */
+.rp-court::after {
+  content: '';
+  position: absolute;
+  right: -90%;
+  bottom: 0;
+  left: -90%;
+  height: 76%;
+  background: repeating-conic-gradient(#fdf0e0 0 25%, #e6c0a2 0 50%) 50% 100% / 92px 92px;
+  transform: perspective(600px) rotateX(50deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(transparent, #000 45%);
+}
+
+.rp .rp-couple {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  height: min(70svh, calc(var(--col) * 1.46));
+  transform-origin: 50% 60%;
+  filter: drop-shadow(0 18px 22px rgb(100 35 30 / 0.3));
+}
+
+.rp-court-names {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 6px #fff8e8, 0 0 14px #fff8e8, 0 0 26px #fff8e8;
+  color: var(--sindoor);
+  font-family: var(--script);
+  font-size: min(calc(var(--col) * 0.13), calc(var(--col) * 1.5 / var(--name-length)));
+  line-height: 1.4;
+}
+
+.rp .rp-wall {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: max(100%, 52svh);
+  max-width: none;
+  height: 100%;
+  margin-left: calc(max(100%, 52svh) / -2);
+  transform-origin: 50% 56%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.rp .rp-wall-1 {
+  filter: brightness(0.82) saturate(1.1);
+}
+
+.rp .rp-wall-2 {
+  filter: brightness(0.64) saturate(1.15);
+}
+
+/* ---------- the formal invitation ---------- */
+
+.rp-invite {
+  padding: 56px 14px 80px;
+  background:
+    radial-gradient(circle, rgb(255 214 130 / 0.14) 0 2px, transparent 3px) 0 0 / 26px 26px,
+    linear-gradient(180deg, #6d1226, #3a0a1c);
+}
+
+.rp-paper {
+  position: relative;
+  max-width: 420px;
+  margin-inline: auto;
+  border-radius: 220px 220px 16px 16px;
+  padding: 84px 28px 168px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .32 0 0 0 0 .1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 50% 35%, #fffbf1, #f5e3bd);
+  box-shadow:
+    inset 0 0 0 9px #fbf0da,
+    inset 0 0 0 11px #c3913a,
+    inset 0 0 0 15px #fbf0da,
+    inset 0 0 0 16px #c3913a,
+    0 30px 60px rgb(0 0 0 / 0.5);
+  color: var(--ink);
+}
+
+.rp-paper-blessing {
+  color: var(--sindoor);
+  font-family: var(--hindi);
+}
+
+.rp-paper-lead {
+  max-width: 24ch;
+  margin: 14px auto 4px;
+}
+
+.rp-paper h2 {
+  color: var(--sindoor);
+  font-family: var(--script);
+  font-size: min(calc(var(--col) * 0.19), calc(var(--col) * 1.7 / var(--name-length)));
+  line-height: 1.25;
+}
+
+.rp-family {
+  max-width: 27ch;
+  margin-inline: auto;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.rp-with {
+  margin-top: 8px;
+  color: #9c681b;
+  font-family: var(--script);
+  font-size: 2.1rem;
+  line-height: 1.2;
+}
+
+.rp .rp-paper-flowers {
+  position: absolute;
+  bottom: -20px;
+  width: 47%;
+  height: auto;
+  pointer-events: none;
+}
+
+.rp-paper-flowers-left {
+  left: -16px;
+}
+
+.rp-paper-flowers-right {
+  right: -16px;
+  scale: -1 1;
+}
+
+.rp-date {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 14px;
+  max-width: 310px;
+  margin: 22px auto 12px;
+}
+
+.rp-date span {
+  border-block: 1px solid var(--gold);
+  padding-block: 7px;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.rp-date strong {
+  font-weight: 400;
+  font-size: 3.8rem;
+  line-height: 1;
+}
+
+.rp-paper .rp-date strong {
+  color: var(--sindoor);
+}
+
+.rp-paper-place {
+  font-size: 0.98rem;
+}
+
+/* ---------- story ---------- */
+
+.rp-story {
+  overflow: hidden;
+  background: linear-gradient(180deg, #3a0a1c, #17143f 12%, #1d1b55 62%, #2b1244);
+}
+
+.rp-chapters {
+  margin-top: 46px !important;
+}
+
+.rp-chapter {
+  position: relative;
+  max-width: 370px;
+  margin-inline: auto;
+}
+
+.rp-chapter + .rp-chapter {
+  padding-top: 104px;
+}
+
+.rp-chapter + .rp-chapter::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  width: 1px;
+  height: 66px;
+  background: linear-gradient(transparent, var(--gold) 25% 75%, transparent);
+}
+
+.rp-chapter + .rp-chapter::after {
+  content: '';
+  position: absolute;
+  top: 49px;
+  left: calc(50% - 4px);
+  width: 9px;
+  height: 9px;
+  background: var(--gold-light);
+  box-shadow: 0 0 12px 3px rgb(255 210 120 / 0.6);
+  rotate: 45deg;
+}
+
+.rp-frame {
+  position: relative;
+  width: 88%;
+  aspect-ratio: 3 / 4;
+  margin: 0 auto 24px;
+  filter: drop-shadow(0 22px 26px rgb(0 0 12 / 0.55)) drop-shadow(0 0 26px rgb(255 186 90 / 0.2));
+}
+
+.rp-frame-window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: url(#rp-clip-photo);
+}
+
+.rp .rp-frame-window img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rp-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  pointer-events: none;
+}
+
+.rp-outline path {
+  stroke: var(--gold);
+  stroke-width: 6;
+  vector-effect: non-scaling-stroke;
+}
+
+.rp-outline path + path {
+  stroke: rgb(255 236 180 / 0.75);
+  stroke-width: 1.2;
+}
+
+.rp-when {
+  color: var(--gold);
+}
+
+.rp-chapter h3 {
+  margin: 2px 0 8px;
+  color: var(--gold-light);
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+
+.rp-chapter-words p:last-child {
+  max-width: 31ch;
+  margin-inline: auto;
+}
+
+/* ---------- celebrations ---------- */
+
+.rp-events {
+  background: linear-gradient(180deg, #2b1244, #4d1236 40%, #1f0a2e);
+}
+
+.rp-stack {
+  max-width: 340px;
+  margin: 40px auto 0;
+}
+
+.rp-card {
+  position: sticky;
+  top: calc(max(4svh, 18px) + var(--i) * 13px);
+  margin-bottom: 60px;
+  filter: drop-shadow(0 -6px 18px rgb(10 0 20 / 0.5));
+}
+
+.rp-card:last-child {
+  margin-bottom: 0;
+}
+
+.rp-card-face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 532px;
+  overflow: hidden;
+  padding: 48px 26px 20px;
+  clip-path: url(#rp-clip-card);
+  background:
+    radial-gradient(circle, rgb(255 255 255 / 0.1) 0 1.5px, transparent 2.5px) 0 0 / 20px 20px,
+    var(--card);
+  color: var(--card-ink, #fff4da);
+  transform-origin: 50% 0;
+}
+
+.rp-card-mehndi {
+  --card: linear-gradient(170deg, #226f49, #0a3022);
+}
+
+.rp-card-haldi {
+  --card: linear-gradient(170deg, #ffd24a, #dd850c);
+  --card-ink: #451b04;
+}
+
+.rp-card-sangeet {
+  --card: linear-gradient(170deg, #593a97, #21124c);
+}
+
+.rp-card-wedding {
+  --card: linear-gradient(170deg, #ac1a2f, #520718);
+}
+
+.rp-card-reception {
+  --card: linear-gradient(170deg, #176480, #08213c);
+}
+
+.rp .rp-medallion {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.35));
+}
+
+.rp-card h3 {
+  position: relative;
+  margin-top: 4px;
+  font-family: var(--script);
+  font-size: 3.7rem;
+  line-height: 1.25;
+}
+
+.rp-card .rp-date {
+  position: relative;
+  width: 100%;
+  margin: 2px 0 10px;
+}
+
+.rp-card .rp-date span {
+  border-color: currentColor;
+}
+
+.rp-card .rp-date strong {
+  font-size: 3.2rem;
+}
+
+.rp-card-place {
+  position: relative;
+  line-height: 1.5;
+}
+
+.rp-card-dress {
+  position: relative;
+  margin-top: auto;
+  font-size: 0.92rem;
+}
+
+/* ---------- countdown ---------- */
+
+.rp-countdown {
+  overflow: hidden;
+  padding-bottom: 34px;
+  background:
+    radial-gradient(circle, rgb(255 214 130 / 0.12) 0 2px, transparent 3px) 0 0 / 26px 26px,
+    linear-gradient(180deg, #1f0a2e, #761328 55%, #430818);
+}
+
+.rp-windows {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 400px;
+  margin: 36px auto 0;
+}
+
+.rp-window-frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 80 / 108;
+  margin-bottom: 6px;
+  padding-top: 18%;
+  clip-path: url(#rp-clip-window);
+  background: linear-gradient(180deg, #fff0bd, #e0ab47);
+  color: var(--ink);
+  font-size: calc(var(--col) * 0.09);
+  font-variant-numeric: tabular-nums;
+}
+
+.rp-window-value {
+  display: block;
+  animation: rp-tick 0.45s ease-out;
+}
+
+.rp-procession {
+  display: flex;
+  justify-content: space-between;
+  margin: 30px -22px 0;
+  border-bottom: 3px solid var(--gold);
+}
+
+.rp-procession > div {
+  width: 50%;
+}
+
+.rp-procession img {
+  width: 100%;
+  height: auto;
+}
+
+.rp-elephant-right img {
+  scale: -1 1;
+}
+
+/* ---------- photos ---------- */
+
+.rp-gallery {
+  padding-inline: 0;
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.rp-gallery .rp-title {
+  color: var(--sindoor);
+}
+
+.rp-strip {
+  display: flex;
+  gap: 18px;
+  margin-top: 30px;
+  overflow-x: auto;
+  padding: 20px max(22px, calc(50% - 125px)) 56px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.rp-strip figure {
+  flex: 0 0 250px;
+  scroll-snap-align: center;
+}
+
+.rp-strip .rp-frame {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+/* ---------- venue ---------- */
+
+.rp-venue {
+  background: linear-gradient(180deg, #430818, #17143f);
+}
+
+.rp-venue-view {
+  width: min(82%, 320px);
+  margin-top: 34px;
+}
+
+.rp .rp-venue-view img {
+  object-position: 50% 88%;
+  scale: 1.3;
+  transform-origin: 50% 58%;
+}
+
+.rp-venue h3 {
+  margin-bottom: 4px;
+  color: var(--gold-light);
+  font-size: 1.8rem;
+  line-height: 1.3;
+}
+
+.rp-venue .rp-button {
+  margin-top: 22px;
+}
+
+/* ---------- reply ---------- */
+
+.rp-rsvp {
+  background:
+    radial-gradient(circle, rgb(255 214 130 / 0.12) 0 2px, transparent 3px) 0 0 / 26px 26px,
+    linear-gradient(180deg, #17143f, #5a0f2c);
+}
+
+.rp-reply-card {
+  max-width: 372px;
+  margin: 34px auto 0;
+  border-radius: 190px 190px 18px 18px;
+  padding: 34px 28px 32px;
+  background: var(--ivory);
+  box-shadow:
+    inset 0 0 0 7px var(--ivory),
+    inset 0 0 0 9px #c3913a,
+    0 22px 44px rgb(0 0 0 / 0.4);
+  color: var(--ink);
+  text-align: left;
+}
+
+.rp .rp-reply-crest {
+  width: 108px;
+  height: auto;
+  margin: 8px auto 22px;
+  rotate: -45deg;
+}
+
+.rp-field {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.rp-field input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  border: 1.5px solid #b8863b;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fffaf0;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.rp-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 0 0 18px;
+  border: 0;
+  padding: 0;
+}
+
+.rp-choice legend {
+  margin-bottom: 4px;
+  padding: 0;
+}
+
+/* No head count to ask for when the guest can't come. */
+.rp-reply-card form:has(input[value='no']:checked) .rp-guests {
+  display: none;
+}
+
+.rp-choice label {
+  position: relative;
+  cursor: pointer;
+}
+
+.rp-choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.rp-choice span {
+  display: block;
+  border: 1.5px solid #b8863b;
+  border-radius: 10px;
+  padding: 10px 6px;
+  text-align: center;
+}
+
+.rp-choice input:checked + span {
+  border-color: var(--sindoor);
+  background: var(--sindoor);
+  color: #fff6df;
+}
+
+.rp-choice input:focus-visible + span {
+  outline: 3px solid #b8863b;
+  outline-offset: 2px;
+}
+
+.rp-reply-card .rp-button {
+  width: 100%;
+  background: var(--sindoor);
+  box-shadow: none;
+  color: #fff6df;
+}
+
+.rp-thanks {
+  text-align: center;
+}
+
+.rp-thanks h3 {
+  margin-bottom: 8px;
+  color: var(--sindoor);
+  font-size: 1.9rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.rp-note {
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+
+.rp-link-button {
+  margin-top: 6px;
+  border: 0;
+  background: none;
+  color: var(--sindoor);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- the wedding night ---------- */
+
+.rp-finale {
+  position: relative;
+  min-height: max(100svh, 680px);
+  overflow: hidden;
+}
+
+.rp .rp-finale-painting {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 90%;
+}
+
+.rp-fireworks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+}
+
+.rp-finale-words {
+  position: relative;
+  z-index: 2;
+  padding: max(6svh, 40px) 16px 0;
+  text-shadow: 0 2px 10px #0b0c2b, 0 0 4px #0b0c2b;
+}
+
+.rp-finale-names {
+  margin-block: 6px 2px;
+  font-family: var(--script);
+  font-size: min(calc(var(--col) * 0.132), calc(var(--col) * 0.9 / var(--name-length)));
+  line-height: 1.4;
+}
+
+/* A dark halo keeps the gold readable when a firework bursts behind it. */
+.rp .rp-finale-names {
+  filter: drop-shadow(0 0 3px #0b0c2b) drop-shadow(0 0 8px #0b0c2b) drop-shadow(0 0 18px #0b0c2b);
+}
+
+.rp-finale .rp-button {
+  margin-top: 20px;
+}
+
+/* ---------- floating pieces ---------- */
+
+.rp-stars {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rp-stars i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff6d8;
+  box-shadow: 0 0 6px 1px rgb(255 246 216 / 0.6);
+  animation: rp-twinkle 3s ease-in-out infinite;
+}
+
+.rp-petals {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.rp-music {
+  position: fixed;
+  right: calc(50% - var(--col) / 2 + 14px);
+  bottom: 14px;
+  z-index: 35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: rgb(40 8 36 / 0.9);
+  cursor: pointer;
+}
+
+.rp-music i {
+  width: 3px;
+  height: 5px;
+  border-radius: 2px;
+  background: var(--gold-light);
+}
+
+.rp-music.is-playing i {
+  animation: rp-bars 0.9s ease-in-out infinite alternate;
+}
+
+.rp-music.is-playing i:nth-child(2) {
+  animation-delay: -0.5s;
+}
+
+.rp-music.is-playing i:nth-child(3) {
+  animation-delay: -0.2s;
+}
+
+.rp-music.is-playing i:nth-child(4) {
+  animation-delay: -0.7s;
+}
+
+/* ---------- motion ---------- */
+
+@keyframes rp-gleam {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@keyframes rp-glow {
+  0%,
+  100% {
+    box-shadow: 0 10px 26px rgb(0 0 0 / 0.55), 0 0 22px 4px rgb(255 200 90 / 0.35);
+  }
+  50% {
+    box-shadow: 0 10px 26px rgb(0 0 0 / 0.55), 0 0 60px 20px rgb(255 205 100 / 0.7);
+  }
+}
+
+@keyframes rp-breathe {
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes rp-breeze {
+  from {
+    transform: skewX(-0.8deg);
+  }
+  to {
+    transform: skewX(0.8deg);
+  }
+}
+
+@keyframes rp-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  12% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), -68svh) scale(0.55);
+  }
+}
+
+@keyframes rp-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes rp-twinkle {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes rp-nudge {
+  50% {
+    translate: 0 4px;
+  }
+}
+
+@keyframes rp-tick {
+  from {
+    opacity: 0;
+    translate: 0 -45%;
+  }
+}
+
+@keyframes rp-bars {
+  to {
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp *,
+  .rp *::before,
+  .rp *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* No walk-through: show the couple straight away. */
+  .rp-threshold {
+    height: auto;
+  }
+
+  .rp-threshold-stage {
+    position: relative;
+  }
+
+  .rp .rp-wall-1,
+  .rp .rp-wall-2,
+  .rp .rp-wall-0 {
+    display: none;
+  }
+
+  .rp-card {
+    position: static;
+  }
+}
+
+/* ---------- depth, light and ornament ---------- */
+
+.rp-hero-sky {
+  scale: 1.06;
+}
+
+.rp-scroll-hint {
+  bottom: 50px;
+}
+
+.rp-mandala {
+  top: 40px;
+  color: var(--gold);
+  opacity: 0.45;
+}
+
+.rp-mandala-count {
+  top: 20px;
+  width: 100%;
+  opacity: 0.3;
+}
+
+.rp-invite,
+.rp-events,
+.rp-countdown {
+  isolation: isolate;
+}
+
+.rp-invite {
+  overflow: hidden;
+}
+
+.rp-paper {
+  z-index: 1;
+}
+
+.rp-countdown {
+  padding-bottom: 66px;
+}
+
+.rp-windows,
+.rp-countdown .rp-title {
+  position: relative;
+}
+
+.rp-window .rp-window-value {
+  display: flex;
+  animation: none;
+}
+
+.rp-paper .x-scratch {
+  max-width: 300px;
+}
+
+.rp-window .x-roll-slot {
+  width: 0.62em;
+}

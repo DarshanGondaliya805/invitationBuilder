@@ -1,0 +1,57 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #17143f;
+  font-family: var(--font-body), Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* The designs' lettering has no Gujarati or Hindi letters, so each language brings its own. */
+main[lang='gu'] {
+  --font-script: var(--font-gu-display);
+  --font-garden-script: var(--font-gu-display);
+  --font-devanagari: var(--font-gu-display);
+  --font-festive: var(--font-gu-display);
+  --font-body: var(--font-gu-body);
+  --font-garden: var(--font-gu-body);
+  --font-festive-body: var(--font-gu-body);
+  --font-party: var(--font-gu-party);
+  --font-party-body: var(--font-gu-party);
+}
+
+main[lang='hi'] {
+  --font-script: var(--font-devanagari);
+  --font-garden-script: var(--font-devanagari);
+  --font-body: var(--font-festive-body);
+  --font-garden: var(--font-festive-body);
+  --font-party-body: var(--font-party);
+}
+
+main.rp[lang='gu'],
+main.rp[lang='hi'],
+main.pr[lang='gu'],
+main.pr[lang='hi'] {
+  font-family: var(--font-body), serif;
+}

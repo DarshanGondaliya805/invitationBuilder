@@ -1,0 +1,858 @@
+/* Floral Garden: one day in a garden, from morning mist to fairy lights. */
+
+.fg {
+  --col: min(100vw, 480px);
+  --leaf: #2f4a3a;
+  --sage: #8fa584;
+  --blush: #f6d3d2;
+  --rose: #a5365a;
+  --wisteria: #6f5b9e;
+  --mist: #f6f8f2;
+  --butter: #f8e3a0;
+  --script: var(--font-garden-script), 'Segoe Script', cursive;
+
+  color: var(--leaf);
+  font-family: var(--font-garden), Georgia, serif;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.fg h1,
+.fg h2,
+.fg h3 {
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.fg img {
+  display: block;
+  max-width: 100%;
+}
+
+.fg ol,
+.fg ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fg :focus-visible {
+  outline: 3px solid var(--wisteria);
+  outline-offset: 3px;
+}
+
+.fg-backdrop {
+  position: fixed;
+  inset: -50px;
+  display: none;
+  background-position: center;
+  background-size: cover;
+  filter: blur(30px) saturate(1.2) brightness(0.85);
+}
+
+@media (min-width: 520px) {
+  .fg-backdrop {
+    display: block;
+  }
+}
+
+.fg-page {
+  position: relative;
+  max-width: 480px;
+  margin-inline: auto;
+  overflow-x: clip;
+  background: var(--mist);
+  box-shadow: 0 0 80px rgb(31 51 40 / 0.45);
+}
+
+.fg-section {
+  position: relative;
+  padding: 80px 22px;
+}
+
+.fg .fg-title {
+  max-width: 14ch;
+  margin-inline: auto;
+  margin-bottom: 18px;
+  color: var(--rose);
+  font-family: var(--script);
+  font-size: calc(var(--col) * 0.08);
+  line-height: 1.45;
+}
+
+.fg-button {
+  display: inline-block;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 30px;
+  background: var(--rose);
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgb(165 54 90 / 0.35);
+  cursor: pointer;
+}
+
+.fg-button:disabled {
+  opacity: 0.6;
+}
+
+.fg-link {
+  border: 0;
+  background: none;
+  color: var(--rose);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* ---------- curtain ---------- */
+
+.fg-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  width: var(--col);
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.fg .fg-curtain {
+  position: absolute;
+  top: 0;
+  width: 50.5%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.fg-curtain-left {
+  left: 0;
+  object-position: right center;
+  transform-origin: 0 100%;
+}
+
+.fg-curtain-right {
+  right: 0;
+  object-position: left center;
+  transform-origin: 100% 100%;
+}
+
+.fg-tag {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(80%, 340px);
+  translate: -50% -50%;
+  border-radius: 999px;
+  padding: 54px 22px 48px;
+  background: var(--mist);
+  box-shadow: 0 0 0 6px var(--mist), 0 0 0 8px var(--sage), 0 20px 50px rgb(20 40 28 / 0.5);
+}
+
+.fg-tag-names {
+  color: var(--rose);
+  font-family: var(--script);
+  font-size: min(2.3rem, calc(var(--col) * 0.75 / var(--name-length)));
+  line-height: 1.5;
+}
+
+.fg-tag-names span {
+  display: block;
+  color: var(--wisteria);
+  font-size: 0.6em;
+}
+
+/* ---------- hero ---------- */
+
+.fg-hero {
+  position: relative;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+}
+
+.fg-hero-garden {
+  position: absolute;
+  inset: 0;
+}
+
+.fg .fg-hero-painting {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  transform-origin: 55% 75%;
+}
+
+.fg-canopy {
+  position: absolute;
+  top: -8px;
+  right: -4%;
+  left: -4%;
+  animation: fg-sway 7s ease-in-out infinite alternate;
+  transform-origin: 50% 0;
+}
+
+.fg-canopy img {
+  width: 100%;
+  height: auto;
+}
+
+.fg-hero-words {
+  position: relative;
+  padding: calc(var(--col) * 0.24) 20px 0;
+  text-shadow: 0 0 10px #fff, 0 0 22px #fff;
+}
+
+.fg-blessing {
+  color: var(--wisteria);
+  font-family: var(--font-devanagari), serif;
+}
+
+.fg h1 {
+  margin: 4px 0;
+  color: var(--rose);
+  font-family: var(--script);
+  font-size: min(calc(var(--col) * 0.14), calc(var(--col) * 1.05 / var(--name-length)));
+  line-height: 1.4;
+}
+
+.fg-name,
+.fg-amp {
+  display: block;
+}
+
+.fg-amp {
+  color: var(--wisteria);
+  font-size: 0.55em;
+}
+
+.fg-hero-date {
+  margin-top: 6px;
+  font-size: 1.15rem;
+}
+
+.fg-hint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  translate: -50% 0;
+  border-radius: 999px;
+  padding: 4px 18px;
+  background: rgb(246 248 242 / 0.88);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/* ---------- butterflies and fireflies ---------- */
+
+.fg-air {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fg-butterfly {
+  position: absolute;
+  display: flex;
+  animation: fg-wander 11s ease-in-out var(--delay) infinite;
+}
+
+.fg-butterfly i {
+  width: 9px;
+  height: 14px;
+  border-radius: 80% 20% 60% 40%;
+  background: radial-gradient(circle at 30% 30%, var(--butter), #e8799a);
+  transform-origin: 100% 60%;
+  animation: fg-flap 0.35s ease-in-out infinite alternate;
+}
+
+.fg-butterfly i:last-child {
+  scale: -1 1;
+}
+
+.fg-firefly {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fff3a8;
+  box-shadow: 0 0 10px 4px rgb(255 224 110 / 0.75);
+  animation: fg-wander 9s ease-in-out var(--delay) infinite, fg-glow 2.4s ease-in-out var(--delay) infinite;
+}
+
+/* ---------- invitation ---------- */
+
+.fg-invite {
+  padding-inline: 18px;
+  background: linear-gradient(var(--mist), var(--blush) 38%, var(--mist));
+}
+
+.fg-oval {
+  display: grid;
+  place-items: end center;
+  width: 78%;
+  aspect-ratio: 3 / 4;
+  margin: 0 auto 36px;
+  border-radius: 50%;
+  background: radial-gradient(#fff 35%, #fde9e6);
+  overflow: hidden;
+}
+
+.fg .fg-oval img {
+  width: auto;
+  height: 92%;
+}
+
+.fg-paper {
+  position: relative;
+  border-radius: 12px;
+  padding: 130px 20px 140px;
+  background: #fffdf8;
+  box-shadow: 0 18px 40px rgb(47 74 58 / 0.15);
+}
+
+.fg .fg-corner {
+  position: absolute;
+  width: 50%;
+  height: auto;
+}
+
+.fg-corner-top {
+  top: -14px;
+  right: -12px;
+  rotate: 180deg;
+}
+
+.fg-corner-bottom {
+  bottom: -12px;
+  left: -12px;
+  transform-origin: 0 100%;
+}
+
+.fg-lead {
+  max-width: 30ch;
+  margin-inline: auto;
+}
+
+.fg-paper h2 {
+  color: var(--rose);
+  font-family: var(--script);
+  font-size: min(2.5rem, calc(var(--col) * 0.8 / var(--name-length)));
+  line-height: 1.7;
+}
+
+.fg-family {
+  max-width: 28ch;
+  margin-inline: auto;
+  font-size: 0.92rem;
+}
+
+.fg-date {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-block: 20px 12px;
+}
+
+.fg-date strong {
+  border-inline: 1.5px solid var(--sage);
+  padding-inline: 16px;
+  color: var(--rose);
+  font-weight: 400;
+  font-size: 2.6rem;
+}
+
+/* ---------- story vine ---------- */
+
+.fg-moments {
+  position: relative;
+  margin-top: 20px;
+}
+
+.fg-vine {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fg-vine path {
+  fill: none;
+  stroke: var(--sage);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 11 22 9;
+  vector-effect: non-scaling-stroke;
+}
+
+.fg-moment {
+  position: relative;
+  padding-bottom: 56px;
+}
+
+.fg-bloom {
+  display: block;
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 14px;
+  background:
+    radial-gradient(circle, var(--butter) 0 6px, transparent 6.5px),
+    radial-gradient(circle at 50% 18%, #ef8fa8 0 8px, transparent 8.5px),
+    radial-gradient(circle at 82% 40%, #ef8fa8 0 8px, transparent 8.5px),
+    radial-gradient(circle at 70% 80%, #ef8fa8 0 8px, transparent 8.5px),
+    radial-gradient(circle at 30% 80%, #ef8fa8 0 8px, transparent 8.5px),
+    radial-gradient(circle at 18% 40%, #ef8fa8 0 8px, transparent 8.5px);
+}
+
+.fg-snap {
+  width: 68%;
+  margin: 0 0 14px;
+  padding: 9px 9px 34px;
+  background: #fff;
+  box-shadow: 0 14px 30px rgb(47 74 58 / 0.22);
+}
+
+.fg .fg-snap img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.fg-moment:nth-child(odd) .fg-snap {
+  margin-right: auto;
+  rotate: -3deg;
+}
+
+.fg-moment:nth-child(even) .fg-snap {
+  margin-left: auto;
+  rotate: 3deg;
+}
+
+.fg-moment-words {
+  position: relative;
+  border-radius: 14px;
+  padding: 14px 16px;
+  background: rgb(255 253 248 / 0.94);
+}
+
+.fg-when {
+  color: var(--wisteria);
+}
+
+.fg h3 {
+  color: var(--rose);
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+/* ---------- ceremonies ---------- */
+
+.fg-events {
+  background: linear-gradient(var(--mist), #e3ecdb 30%, #e3ecdb 70%, var(--mist));
+}
+
+.fg-stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 60px;
+}
+
+.fg .fg-track {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  padding: 10px calc(var(--col) * 0.13) 30px;
+  overflow-x: auto;
+}
+
+.fg-event {
+  flex: 0 0 calc(var(--col) * 0.74);
+  border-radius: 999px 999px 18px 18px;
+  padding: 14px 16px 26px;
+  background: #fffdf8;
+  box-shadow: 0 14px 30px rgb(47 74 58 / 0.18);
+}
+
+.fg-event:only-child {
+  margin-inline: auto;
+}
+
+.fg .fg-event img {
+  width: min(86%, 34svh);
+  height: auto;
+  margin: 0 auto 8px;
+}
+
+.fg-dress {
+  color: var(--wisteria);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fg-events.is-strolling {
+    height: calc(100svh + var(--count) * 55svh);
+  }
+
+  .is-strolling .fg-stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .fg .fg-events.is-strolling .fg-track {
+    overflow: visible;
+  }
+}
+
+/* ---------- countdown and swing ---------- */
+
+.fg-countdown {
+  padding-bottom: 30px;
+}
+
+.fg-blooms {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.fg-blooms p {
+  display: grid;
+  place-content: center;
+  aspect-ratio: 1;
+  border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
+  background: var(--blush);
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
+.fg-blooms strong {
+  color: var(--rose);
+  font-weight: 400;
+  font-size: 1.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.fg .fg-swing {
+  width: 70%;
+  height: auto;
+  margin: 6px auto 0;
+  transform-origin: 50% 0;
+  animation: fg-swing 3.6s ease-in-out infinite alternate;
+}
+
+/* ---------- photos ---------- */
+
+.fg .fg-gallery ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 34px 16px;
+  margin-top: 26px;
+}
+
+.fg .fg-gallery ul.is-single {
+  grid-template-columns: 78%;
+  justify-content: center;
+}
+
+.fg-gallery li {
+  position: relative;
+  padding: 7px 7px 22px;
+  background: #fff;
+  box-shadow: 0 10px 22px rgb(47 74 58 / 0.22);
+  transform-origin: 50% -8px;
+  animation: fg-sway 4.5s ease-in-out infinite alternate;
+}
+
+.fg-gallery li:nth-child(even) {
+  animation-delay: -2.2s;
+}
+
+/* The string and the wooden peg. */
+.fg-gallery li::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  right: -9px;
+  left: -9px;
+  border-top: 2px solid #a98e6a;
+}
+
+.fg-gallery li::after {
+  content: '';
+  position: absolute;
+  top: -16px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 28px;
+  border-radius: 4px;
+  background: #c9a577;
+}
+
+.fg .fg-gallery img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* ---------- reply ---------- */
+
+.fg-reply {
+  background: var(--blush);
+}
+
+.fg-note-card {
+  margin-top: 22px;
+  border-radius: 20px;
+  padding: 26px 20px;
+  background: #fffdf8;
+  box-shadow: 0 18px 40px rgb(165 54 90 / 0.2);
+}
+
+.fg-field {
+  display: block;
+  margin-bottom: 14px;
+  text-align: left;
+}
+
+.fg-field input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  border: 1.5px solid var(--sage);
+  border-radius: 10px;
+  padding: 11px 12px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.fg-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 0 14px;
+  border: 0;
+  padding: 0;
+}
+
+.fg-choice legend {
+  margin-bottom: 4px;
+}
+
+.fg-choice input {
+  position: absolute;
+  opacity: 0;
+}
+
+.fg-choice span {
+  display: block;
+  border: 1.5px solid var(--sage);
+  border-radius: 10px;
+  padding: 11px 6px;
+  cursor: pointer;
+}
+
+.fg-choice input:checked + span {
+  border-color: var(--leaf);
+  background: var(--leaf);
+  color: #fff;
+}
+
+.fg-choice input:focus-visible + span {
+  outline: 3px solid var(--wisteria);
+  outline-offset: 2px;
+}
+
+/* ---------- venue and finale ---------- */
+
+.fg-venue {
+  padding-bottom: 56px;
+}
+
+.fg-finale {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  background: #0f2f45;
+  color: #fff8e6;
+}
+
+.fg .fg-finale > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: bottom;
+}
+
+.fg-finale-words {
+  position: relative;
+  padding: 54px 20px 90px;
+  text-shadow: 0 1px 10px #06202f, 0 0 4px #06202f;
+}
+
+.fg .fg-finale .fg-title,
+.fg-finale-names {
+  color: var(--butter);
+}
+
+.fg-finale-names {
+  margin-bottom: 10px;
+  font-family: var(--script);
+  font-size: min(2rem, calc(var(--col) * 0.7 / var(--name-length)));
+  line-height: 1.8;
+}
+
+/* ---------- petals and music ---------- */
+
+.fg-petals {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.fg-music {
+  position: fixed;
+  right: max(12px, calc(50% - 228px));
+  bottom: 12px;
+  z-index: 41;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+  width: 46px;
+  height: 46px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: var(--leaf);
+  cursor: pointer;
+}
+
+.fg-music i {
+  width: 3px;
+  height: 6px;
+  border-radius: 2px;
+  background: #fff;
+}
+
+.fg-music.is-playing i {
+  animation: fg-bars 0.9s ease-in-out infinite alternate;
+}
+
+.fg-music i:nth-child(2) {
+  animation-delay: -0.45s;
+}
+
+/* ---------- movement ---------- */
+
+@keyframes fg-sway {
+  from {
+    rotate: -1.3deg;
+  }
+  to {
+    rotate: 1.3deg;
+  }
+}
+
+@keyframes fg-swing {
+  from {
+    rotate: -3.5deg;
+  }
+  to {
+    rotate: 3.5deg;
+  }
+}
+
+@keyframes fg-wander {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: 30px -24px;
+  }
+  50% {
+    translate: -8px -46px;
+  }
+  75% {
+    translate: -34px -12px;
+  }
+}
+
+@keyframes fg-flap {
+  to {
+    transform: rotateY(65deg);
+  }
+}
+
+@keyframes fg-glow {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes fg-bars {
+  to {
+    height: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fg *,
+  .fg *::before,
+  .fg *::after {
+    animation: none !important;
+  }
+}
+
+/* ---------- depth, light and ornament ---------- */
+
+.fg-hero-garden {
+  scale: 1.06;
+}
+
+.fg-hint {
+  bottom: 52px;
+}
+
+.fg-invite {
+  overflow: hidden;
+}
+
+.fg-portrait {
+  position: relative;
+}
+
+.fg-wreath {
+  top: 50%;
+  width: 108%;
+  translate: -50% -50%;
+  color: var(--rose);
+  opacity: 0.55;
+  stroke-width: 0.8;
+}
+
+.fg-paper {
+  position: relative;
+}
+
+.fg-countdown {
+  padding-bottom: 54px;
+}
+
+.fg-paper .x-scratch {
+  max-width: 300px;
+}
