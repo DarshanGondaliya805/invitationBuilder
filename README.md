@@ -1,0 +1,89 @@
+# Invitation builder
+
+Customers fill in a simple form, pay once, and get an animated web invitation (opened with a link and PIN) plus a PDF.
+
+## Run the demo
+
+```
+npm install
+npm run dev
+```
+
+Open http://localhost:3210. A phone on the same Wi-Fi can open `http://<this-PC-IP>:3210`.
+
+## Pages
+
+| Address | Who it is for |
+|---|---|
+| `/` | Sample invitation |
+| `/sample/royal-palace`, `/sample/floral-garden`, `/sample/balloon-party`, `/sample/godh-bharai` | Samples of each design |
+| `/create/birthday` | The birthday form (children, ages 1 to 10) |
+| `/create/baby-shower` | The baby shower form (Godh Bharai, Shrimant) |
+| `/create` | Customer: fill in details |
+| `/my/<private key>` | Customer: preview, create link, change details, read replies |
+| `/i/<name>` | Guests: PIN, then the invitation |
+| `/my/<private key>/pdf` | Customer: download the PDF (after payment) |
+
+Customer data and photos are saved in `data/` (SQLite and image files). Back that folder up.
+
+## Payment
+
+Without keys, `npm run dev` is in practice mode: the pay button creates the link and takes no money.
+To take payments, copy `.env.example` to `.env.local`, add your Razorpay keys and restart.
+Keep automatic capture on in the Razorpay dashboard.
+
+Plan contents are set in `src/lib/plans.ts`. Sales are kept in the `orders` table, even after an invitation expires.
+
+## PDF
+
+The PDF is printed from `/my/<private key>/print` by Chrome or Edge on the same computer as the site,
+so the host must be a server with a browser and a disk that keeps files (a VPS, not serverless hosting).
+
+## Product decisions so far
+
+- Occasions: wedding, engagement, reception, birthday, baby shower
+- 5 to 6 designs
+- One-time payment: ₹99, ₹199, ₹299 (plan contents follow the first proposal; change if wanted)
+- Link lives 60 days (proposed: or until 7 days after the event, whichever is later)
+- Languages: not decided (demo is English)
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| `src/invitations/types.ts` | The details a customer fills in. Designs only read from this. |
+| `src/invitations/sample-wedding.ts` | Made-up couple used by the demo |
+| `src/invitations/royal-palace/` | First design: doors, arches, lanterns, fireworks |
+| `src/invitations/floral-garden/` | Second design: flower curtain, story vine, swing, fireflies |
+| `src/invitations/balloon-party/` | Birthday design: wall of balloons, hot-air balloon, cake with candles |
+| `src/invitations/godh-bharai/` | Baby shower design: flower curtain, swing, filling the lap, cradle |
+| `src/invitations/shared/` | Petals, music, countdown and reply, used by every design |
+| `src/invitations/designs.ts` | The list of designs the form offers |
+| `art-source/` | Original paintings (PNG), made with Figma AI image generation |
+| `public/art/` | Small copies the website loads |
+| `scripts/build-art.mjs` | Makes the small copies from the originals: `npm run art` |
+
+## Build plan
+
+1. Wedding design demo with painted artwork (done)
+2. Form, preview, PIN link, expiry, replies (done, English only)
+3. Payment and PDF (done; real Razorpay checkout not yet tried, needs your keys)
+4. Other designs and admin panel (3 designs done: two for wedding and engagement, one for birthdays, one for baby showers)
+5. Go live
+
+## Languages
+
+A customer picks English, Gujarati or Hindi on the form. The invitation, PIN page, PDF and
+WhatsApp message use that language. The form and the owner page stay in English.
+
+- All fixed wording is in `src/invitations/copy.ts`. Correct a sentence there and every design uses it.
+- Names and the customer's own words are shown exactly as typed (nothing is translated).
+- Samples: add `?lang=gu` or `?lang=hi`, for example `/sample/royal-palace?lang=gu`.
+- Never split a Gujarati or Hindi word into letters in an animation; the vowel marks break apart.
+
+## Shared effects
+
+`src/invitations/shared/` holds the pieces all designs use: word-by-word headings (`Words`),
+scratch-to-see date (`ScratchDate`), rolling countdown (`Roll`), drifting lights (`Glow`),
+drawn mandalas, wreaths and rays (`Ornament`), shaped section borders (`Edge`), tilt depth
+(`useDepth`) and the leaning photo strip (`useCoverflow`).
