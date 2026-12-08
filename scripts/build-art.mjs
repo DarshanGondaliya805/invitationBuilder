@@ -61,12 +61,17 @@ const clearOpening = async (image) => {
   return sharp(data, { raw: info });
 };
 
-/** The sheets every design has: six ceremonies and four story scenes. */
+/** The sheets every design has: twelve ceremonies on two sheets, and four story scenes. */
 const sheets = async () => {
-  const ceremonies = ['mehndi', 'haldi', 'sangeet', 'wedding', 'reception', 'engagement'];
-  for (const [index, name] of ceremonies.entries()) {
-    const medallion = await cell('ceremonies', { columns: 2, rows: 3, column: index % 2, row: Math.floor(index / 2) });
-    await save(await trimmed(medallion), `ceremony-${name}`, { width: 460 });
+  const ceremonies = {
+    ceremonies: ['mehndi', 'haldi', 'sangeet', 'wedding', 'reception', 'engagement'],
+    'ceremonies-2': ['mandap', 'griha', 'mameru', 'garba', 'jaan', 'dinner'],
+  };
+  for (const [sheet, names] of Object.entries(ceremonies)) {
+    for (const [index, name] of names.entries()) {
+      const medallion = await cell(sheet, { columns: 2, rows: 3, column: index % 2, row: Math.floor(index / 2) });
+      await save(await trimmed(medallion), `ceremony-${name}`, { width: 460 });
+    }
   }
   for (const [sheet, first] of [['story-1', 1], ['story-2', 3]]) {
     await save(await cell(sheet, { columns: 2, rows: 1, column: 0, row: 0 }), `story-${first}`);
@@ -152,4 +157,39 @@ for (const [sheet, first] of [['story-1', 1], ['story-2', 3]]) {
   await save(await cell(sheet, { columns: 2, rows: 1, column: 0, row: 0 }), `story-${first}`);
   await save(await cell(sheet, { columns: 2, rows: 1, column: 1, row: 0 }), `story-${first + 1}`);
 }
+await report();
+
+// ---------- Shared by every wedding ----------
+
+/** The painter used plain white. Make the white that touches the edges see-through. */
+const clearWhite = async (image) => {
+  const { data, info } = await image.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width, height } = info;
+  const seen = new Uint8Array(width * height);
+  const queue = [0, width - 1, width * (height - 1), width * height - 1];
+  for (const at of queue) seen[at] = 1;
+  while (queue.length) {
+    const at = queue.pop();
+    const [r, g, b] = data.subarray(at * 4, at * 4 + 3);
+    if (Math.min(r, g, b) < 236) continue;
+    data[at * 4 + 3] = 0;
+    const x = at % width;
+    for (const next of [at - width, at + width, x > 0 ? at - 1 : -1, x < width - 1 ? at + 1 : -1]) {
+      if (next >= 0 && next < width * height && !seen[next]) {
+        seen[next] = 1;
+        queue.push(next);
+      }
+    }
+  }
+  return sharp(data, { raw: info });
+};
+
+await design('shared');
+await save(await trimmed(await clearWhite(open('ganesh'))), 'ganesh', { width: 640 });
+await report();
+
+// ---------- Kankotri pages ----------
+
+await design('kankotri');
+for (const name of ['royal-cover', 'royal-page', 'floral-cover', 'floral-page']) await save(open(name), name, { quality: 84 });
 await report();

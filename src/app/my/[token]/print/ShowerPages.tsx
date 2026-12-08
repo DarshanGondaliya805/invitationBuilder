@@ -4,6 +4,7 @@ import { clockTime, dateParts, longDate } from '@/invitations/format';
 import { art } from '@/invitations/godh-bharai/art';
 import type { BabyShowerInvitation } from '@/invitations/types';
 import { printImage } from '@/lib/print-image';
+import { FamilyPage } from './FamilyPage';
 import { LinkPage } from './LinkPage';
 import { PhotoPage } from './PhotoPage';
 
@@ -62,6 +63,7 @@ export const ShowerPages = async ({ data, link, pin }: ShowerPagesProps) => {
         <img className="pr-lap" src={lap} alt="" />
       </section>
 
+      <FamilyPage data={data} />
       <PhotoPage photos={data.photos} title={t.shower.moments} />
       <LinkPage data={data} link={link} pin={pin} sky={evening} />
     </main>

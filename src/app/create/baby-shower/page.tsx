@@ -6,7 +6,7 @@ export const metadata = { title: 'Make a baby shower invitation' };
 
 export default function CreateBabyShowerPage() {
   return (
-    <Shell title="Make a baby shower invitation">
+    <Shell title="Make a baby shower invitation" home>
       <p>Fill in your details and see your invitation before you create the link.</p>
       <KindTabs current="/create/baby-shower" />
       <BabyShowerForm />

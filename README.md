@@ -87,3 +87,30 @@ WhatsApp message use that language. The form and the owner page stay in English.
 scratch-to-see date (`ScratchDate`), rolling countdown (`Roll`), drifting lights (`Glow`),
 drawn mandalas, wreaths and rays (`Ornament`), shaped section borders (`Edge`), tilt depth
 (`useDepth`) and the leaning photo strip (`useCoverflow`).
+
+## Website
+
+`/` is the public home page (`src/app/page.tsx`, pieces in `src/components/site/`).
+
+- The website's name is one constant in `src/lib/brand.ts`.
+- Prices and what each plan includes come from `src/lib/plans.ts`.
+- The pictures in `public/site/` are screenshots of the samples and of a sample PDF. Take new
+  ones after changing how a design or the PDF looks.
+
+## Kankotri PDF
+
+Wedding and engagement PDFs are laid out by `src/app/my/[token]/print/Kankotri.tsx`.
+
+- Each design has two full-page paintings (front and inside) in `art-source/kankotri/`.
+  The animated invitation shows the same two as scenes (`src/invitations/shared/KankotriScenes.tsx`).
+- "Whose family is inviting?" decides which name comes first, on the PDF and the web
+  invitation (`src/invitations/kankotri.ts`). Cards saved before this choice stay bride first.
+- The painted card is the first screen behind the doors. The old first screens and card scenes
+  (`royal-palace/scenes/Hero.tsx` and `Invitation.tsx`, `floral-garden/Hero.tsx` and `Card.tsx`)
+  are no longer used.
+- Gujarati big words use the Shrikhand font. Check joined letters (લગ્ન) before changing it.
+- Everything in the form's "Kankotri details" is optional and only filled lines are printed.
+- Clearing the blessing line removes Ganesha and the shloka, for families who do not use them.
+- Before printing, a page with too many lines is shrunk to fit (`fitPages` in `src/lib/pdf.ts`).
+- All twelve ceremonies have their own picture in each wedding design (`ceremonies.png` and
+  `ceremonies-2.png` in `art-source/`).

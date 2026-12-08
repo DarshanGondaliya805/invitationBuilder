@@ -4,6 +4,7 @@ import { copy, findLanguage } from '@/invitations/copy';
 import { clockTime, dateParts, longDate } from '@/invitations/format';
 import type { BirthdayInvitation } from '@/invitations/types';
 import { printImage } from '@/lib/print-image';
+import { FamilyPage } from './FamilyPage';
 import { LinkPage } from './LinkPage';
 import { PhotoPage } from './PhotoPage';
 
@@ -62,6 +63,7 @@ export const BirthdayPages = async ({ data, link, pin }: BirthdayPagesProps) => 
         <img className="pr-gifts" src={gifts} alt="" />
       </section>
 
+      <FamilyPage data={data} />
       <PhotoPage photos={data.photos} title={t.party.moments} />
       <LinkPage data={data} link={link} pin={pin} sky={evening} />
     </main>

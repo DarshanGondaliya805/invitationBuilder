@@ -19,6 +19,8 @@ import { Story } from './Story';
 import { art } from './art';
 import './godh-bharai.css';
 import { useWords } from '../shared/lang';
+import { Blessing } from '../shared/Blessing';
+import { Family } from '../shared/Family';
 
 /** Marigold, jasmine and rose. */
 const petalColors = [
@@ -80,11 +82,13 @@ export const GodhBharai = ({ data, onReply, music: hasMusic = true, replies = tr
       )}
       <div className="gs-page">
         <Hero data={data} revealed={revealed} />
+        {data.blessing && <Blessing line={data.blessing} deity={data.card?.deity} onOffer={burst} />}
         <Card data={data} onDate={burst} />
         <Lap mother={data.mother} onFull={burst} />
         {data.story.length > 0 && <Story chapters={data.story} />}
         <Countdown to={data.startsAt} />
         <Moments mother={data.mother} photos={data.photos} />
+        <Family card={data.card} />
         {replies && <Reply city={data.city} replyBy={data.rsvpBy} onSend={onReply} onYes={burst} />}
         <Finale data={data} onReplay={replay} />
       </div>

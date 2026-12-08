@@ -3,6 +3,7 @@ import { createHmac, randomBytes, randomInt, timingSafeEqual } from 'node:crypto
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { hostsFirst } from '@/invitations/kankotri';
 import { isBirthday, isWedding, mainTime, type Invitation } from '@/invitations/types';
 import { draftExpiry, linkExpiry } from './expiry';
 
@@ -114,7 +115,7 @@ export const publish = (invitation: StoredInvitation, plan: string) => {
   if (invitation.slug) return;
   const { data } = invitation;
   const names = isWedding(data)
-    ? [data.bride.name, data.groom.name]
+    ? [hostsFirst(data).bride.name, hostsFirst(data).groom.name]
     : isBirthday(data)
       ? [data.child, 'birthday']
       : [data.mother, 'baby shower'];

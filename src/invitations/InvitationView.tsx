@@ -1,6 +1,7 @@
 import { BalloonParty } from './balloon-party/BalloonParty';
 import { findLanguage } from './copy';
 import { findDesign } from './designs';
+import { hostsFirst } from './kankotri';
 import { GodhBharai } from './godh-bharai/GodhBharai';
 import { FloralGarden } from './floral-garden/FloralGarden';
 import { RoyalPalace } from './royal-palace/RoyalPalace';
@@ -36,5 +37,5 @@ const Design = (props: DesignProps<Invitation>) => {
     ...chapter,
     image: chapter.image?.replace(/^\/art\/[\w-]+\//, `/art/${id}/`),
   }));
-  return <Couple {...props} data={{ ...data, story }} />;
+  return <Couple {...props} data={hostsFirst({ ...data, story })} />;
 };

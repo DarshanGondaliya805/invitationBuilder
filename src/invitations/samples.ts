@@ -4,7 +4,7 @@ import { findDesign } from './designs';
 import { sampleBirthday } from './sample-birthday';
 import { sampleShower } from './sample-shower';
 import { sampleWedding } from './sample-wedding';
-import type { BabyShowerInvitation, BirthdayInvitation, Invitation, WeddingInvitation } from './types';
+import type { BabyShowerInvitation, BirthdayInvitation, FamilyCard, Invitation, WeddingInvitation } from './types';
 
 type Told = [when: string, title: string, text: string];
 
@@ -24,21 +24,32 @@ type Names = {
     places: [place: string, dress: string][];
     captions: string[];
     venue: [string, string];
+    /** Grandparents, village and mosal of the bride, then of the groom. */
+    roots: [bride: [string, string, string], groom: [string, string, string]];
+    card: FamilyCard;
   };
   birthday: { child: string; city: string; hosts: string; dress: string; story: Told[]; venue: [string, string] };
-  shower: { mother: string; father: string; city: string; hosts: string; dress: string; story: Told[]; venue: [string, string] };
+  shower: { mother: string; father: string; city: string; hosts: string; dress: string; story: Told[]; venue: [string, string]; card: FamilyCard };
 };
 
 const translate = (language: Language, words: Names): Translated => {
   const { wedding, birthday, shower } = words;
   const at = <Venue extends WeddingInvitation['venue']>(venue: Venue, [name, address]: [string, string]) => ({ ...venue, name, address });
+  const person = ([name, family]: [string, string], [grandparents, home, mosal]: [string, string, string]) => ({
+    name,
+    family,
+    grandparents,
+    home,
+    mosal,
+  });
   return {
     wedding: {
       ...sampleWedding,
       language,
       blessing: blessings[language],
-      bride: { name: wedding.bride[0], family: wedding.bride[1] },
-      groom: { name: wedding.groom[0], family: wedding.groom[1] },
+      bride: person(wedding.bride, wedding.roots[0]),
+      groom: person(wedding.groom, wedding.roots[1]),
+      card: wedding.card,
       city: wedding.city,
       hosts: wedding.hosts,
       story: retell(sampleWedding, wedding.story),
@@ -65,6 +76,7 @@ const translate = (language: Language, words: Names): Translated => {
       ...sampleShower,
       language,
       blessing: blessings[language],
+      card: shower.card,
       mother: shower.mother,
       father: shower.father,
       city: shower.city,
@@ -97,6 +109,21 @@ const gu = translate('gu', {
     ],
     captions: ['પહેલો વરસાદ', 'અમારી ચાની જગ્યા', 'એ હા', 'સગાઈનો દિવસ'],
     venue: ['નીલકમલ પેલેસ ગાર્ડન', 'લેક રોડ, ઉદયપુર, રાજસ્થાન'],
+    roots: [
+      ['શ્રીમતી શાંતાબેન અને શ્રી મોહનલાલ શર્મા', 'જયપુર', 'શ્રી દિનેશભાઈ જોષી, અજમેર'],
+      ['શ્રીમતી કમળાબેન અને શ્રી હરિલાલ મહેતા', 'અમદાવાદ', 'શ્રી પ્રકાશભાઈ શાહ, સુરત'],
+    ],
+    card: {
+      deity: 'અંબે માતાજી',
+      tithi: 'વિક્રમ સંવત ૨૦૮૩, મહા સુદ છઠ્ઠ',
+      inviters: ['શ્રી રાજેશભાઈ શર્મા', 'શ્રીમતી કવિતાબેન શર્મા', 'શ્રી મહેશભાઈ મહેતા', 'શ્રીમતી સુનીતાબેન મહેતા'],
+      welcomers: ['રોહન શર્મા', 'નેહા શર્મા', 'કુણાલ મહેતા', 'પૂજા મહેતા'],
+      children: ['વિવાન', 'અનાયા'],
+      tahuko: 'અમારા કાકા અને ફોઈના લગ્નમાં જરૂર જરૂર આવજો!',
+      contacts: ['રાજેશભાઈ - 00000 00000', 'મહેશભાઈ - 00000 00000'],
+      memory: ['સ્વ. શ્રી મોહનલાલ શર્મા'],
+      noGifts: true,
+    },
   },
   birthday: {
     child: 'આન્યા',
@@ -124,6 +151,7 @@ const gu = translate('gu', {
       ['હવે', 'ઘોડિયા પાસે રાહ', 'ઘોડિયું તૈયાર છે. બસ આપના આશીર્વાદ જોઈએ.'],
     ],
     venue: ['આનંદ વાટિકા હૉલ', 'જૂનો પાદરા રોડ, વડોદરા'],
+    card: { inviters: ['શાહ પરિવાર', 'દેસાઈ પરિવાર'], children: ['વિવાન', 'અનાયા'], contacts: ['હર્ષ - 00000 00000'] },
   },
 });
 
@@ -148,6 +176,20 @@ const hi = translate('hi', {
     ],
     captions: ['पहली बारिश', 'हमारा चाय का कोना', 'वह हाँ', 'सगाई का दिन'],
     venue: ['नीलकमल पैलेस गार्डन', 'लेक रोड, उदयपुर, राजस्थान'],
+    roots: [
+      ['श्रीमती शांता एवं श्री मोहनलाल शर्मा', 'जयपुर', 'श्री दिनेश जोशी, अजमेर'],
+      ['श्रीमती कमला एवं श्री हरिलाल मेहता', 'अहमदाबाद', 'श्री प्रकाश शाह, सूरत'],
+    ],
+    card: {
+      deity: 'अंबे माता',
+      tithi: 'विक्रम संवत 2083, माघ शुक्ल षष्ठी',
+      inviters: ['श्री राजेश शर्मा', 'श्रीमती कविता शर्मा', 'श्री महेश मेहता', 'श्रीमती सुनीता मेहता'],
+      welcomers: ['रोहन शर्मा', 'नेहा शर्मा', 'कुणाल मेहता', 'पूजा मेहता'],
+      children: ['विवान', 'अनाया'],
+      contacts: ['राजेश जी - 00000 00000', 'महेश जी - 00000 00000'],
+      memory: ['स्व. श्री मोहनलाल शर्मा'],
+      noGifts: true,
+    },
   },
   birthday: {
     child: 'आन्या',
@@ -175,6 +217,7 @@ const hi = translate('hi', {
       ['अब', 'पालने के पास इंतज़ार', 'पालना तैयार है। बस आपका आशीर्वाद चाहिए।'],
     ],
     venue: ['आनंद वाटिका हॉल', 'ओल्ड पादरा रोड, वडोदरा'],
+    card: { inviters: ['शाह परिवार', 'देसाई परिवार'], children: ['विवान', 'अनाया'], contacts: ['हर्ष - 00000 00000'] },
   },
 });
 

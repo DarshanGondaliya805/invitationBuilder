@@ -405,3 +405,24 @@ body:has(.fm-bar) .gs-hint {
   outline: 3px solid #b8863b;
   outline-offset: 2px;
 }
+
+.fm-tick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.fm-tick input {
+  width: 20px;
+  height: 20px;
+}
+
+.fm-home {
+  display: block;
+  margin-bottom: 14px;
+  color: #ffe6a8;
+  font-size: 1.5rem;
+  text-align: center;
+  text-decoration: none;
+}

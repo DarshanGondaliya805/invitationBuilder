@@ -15,14 +15,14 @@ import { Events } from './scenes/Events';
 import { Finale } from './scenes/Finale';
 import { Gallery } from './scenes/Gallery';
 import { Gate } from './scenes/Gate';
-import { Hero } from './scenes/Hero';
-import { Invitation } from './scenes/Invitation';
 import { Rsvp } from './scenes/Rsvp';
 import { Story } from './scenes/Story';
 import { Threshold } from './scenes/Threshold';
 import { Venue } from './scenes/Venue';
 import './royal-palace.css';
 import { useWords } from '../shared/lang';
+import { KankotriCover, KankotriLetter } from '../shared/KankotriScenes';
+import { Family } from '../shared/Family';
 
 type RoyalPalaceProps = {
   data: WeddingInvitation;
@@ -40,8 +40,8 @@ export const RoyalPalace = ({ data, onReply, music: hasMusic = true, replies = t
   const music = useMusic();
   const { t, language } = useWords();
 
-  // The doors and the sky behind them are the first thing a guest sees.
-  for (const { src } of [art.doorLeft, art.doorRight, art.dusk, art.toran]) preload(src, { as: 'image' });
+  // The doors are the first thing a guest sees.
+  for (const { src } of [art.doorLeft, art.doorRight]) preload(src, { as: 'image' });
 
   // A reload should start at the closed doors, not halfway down the story.
   useEffect(() => {
@@ -88,14 +88,15 @@ export const RoyalPalace = ({ data, onReply, music: hasMusic = true, replies = t
         />
       )}
       <div className="rp-page">
-        <Hero data={data} revealed={revealed} />
+        <KankotriCover data={data} revealed={revealed} hint={t.wed.scrollPalace} onBless={() => petals.current?.burst()} />
+        <KankotriLetter data={data} onDate={() => petals.current?.burst()} />
         <Threshold bride={data.bride.name} groom={data.groom.name} />
-        <Invitation data={data} onDate={() => petals.current?.burst()} />
         {data.story.length > 0 && <Story chapters={data.story} />}
         <Events events={data.events} />
         <Countdown to={data.weddingAt} title={t.couple[occasionOf(data)].countdown} />
         <Gallery photos={data.photos} />
         <Venue venue={data.venue} />
+        <Family card={data.card} />
         {replies && (
           <Rsvp city={data.city} replyBy={data.rsvpBy} onSend={onReply} onYes={() => petals.current?.burst()} />
         )}

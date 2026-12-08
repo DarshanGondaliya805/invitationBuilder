@@ -2,7 +2,7 @@
 
 import type { BirthdayInvitation } from '@/invitations/types';
 import { OLDEST_CHILD, birthdayPaintingNames, birthdayPaintings } from '@/lib/fields';
-import { Field, GallerySection, LanguageSection, SendRow, StorySection, VenueSection, local, useSave } from './form-parts';
+import { Field, GallerySection, LanguageSection, SendRow, StorySection, VenueSection, local, useSave, CardSection } from './form-parts';
 
 export const BirthdayForm = ({ token, data }: { token?: string; data?: BirthdayInvitation }) => {
   const { problem, busy, submit } = useSave(token);
@@ -34,6 +34,7 @@ export const BirthdayForm = ({ token, data }: { token?: string; data?: BirthdayI
       </section>
 
       <VenueSection data={data} />
+      <CardSection data={data} party />
       <StorySection
         data={data}
         title="Growing up"

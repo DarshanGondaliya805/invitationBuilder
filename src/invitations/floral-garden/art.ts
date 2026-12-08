@@ -1,3 +1,4 @@
+import type { EventKind } from '../types';
 const painting = (name: string, width: number, height: number) => ({
   src: `/art/floral-garden/${name}.webp`,
   width,
@@ -15,4 +16,4 @@ export const art = {
   swing: painting('swing', 600, 1024),
 };
 
-export const ceremonyArt = (kind: string) => `/art/floral-garden/ceremony-${kind}.webp`;
+export const ceremonyArt = (kind: EventKind) => `/art/floral-garden/ceremony-${kind}.webp`;

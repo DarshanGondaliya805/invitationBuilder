@@ -6,7 +6,7 @@ import { gsap, motionOk, useGSAP } from './gsap';
 const ring = (count: number) => Array.from({ length: count }, (_, i) => (360 / count) * i);
 
 /** Rings of petals that draw themselves, line by line. */
-const Mandala = () => (
+export const Mandala = () => (
   <>
     {[34, 62, 66, 92, 97].map((r) => (
       <circle key={r} cx="0" cy="0" r={r} pathLength="1" />

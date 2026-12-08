@@ -2,12 +2,46 @@ import type { Language } from './copy';
 import type { DesignId } from './designs';
 import type { Occasion } from './occasion';
 
-export type EventKind = 'engagement' | 'mehndi' | 'haldi' | 'sangeet' | 'wedding' | 'reception';
+export type EventKind =
+  | 'engagement'
+  | 'mandap'
+  | 'griha'
+  | 'mameru'
+  | 'mehndi'
+  | 'haldi'
+  | 'sangeet'
+  | 'garba'
+  | 'jaan'
+  | 'wedding'
+  | 'dinner'
+  | 'reception';
 
 export type Person = {
   name: string;
   /** For example "Daughter of Smt. Kavita and Shri Rajesh Sharma". */
   family: string;
+  grandparents?: string;
+  /** Home village or address. */
+  home?: string;
+  /** The mother's family (mosal). */
+  mosal?: string;
+};
+
+/** The lines a family prints on a traditional card (kankotri). All optional. */
+export type FamilyCard = {
+  /** The family goddess or god. */
+  deity?: string;
+  /** The date by the Hindu calendar, as the family writes it. */
+  tithi?: string;
+  inviters?: string[];
+  welcomers?: string[];
+  /** The children of the family, who ask guests to come (tahuko). */
+  children?: string[];
+  tahuko?: string;
+  /** For example "Rameshbhai – 98765 43210". */
+  contacts?: string[];
+  memory?: string[];
+  noGifts?: boolean;
 };
 
 export type StoryChapter = {
@@ -46,6 +80,7 @@ type Shared = {
     mapsQuery: string;
   };
   rsvpBy: string;
+  card?: FamilyCard;
 };
 
 /** Everything a couple types into the form. Their designs only read from this. */
@@ -55,6 +90,8 @@ export type WeddingInvitation = Shared & {
   /** Missing means wedding. */
   occasion?: Occasion;
   blessing?: string;
+  /** Whose family sends the card; their child is named first. Missing means the bride's. */
+  from?: 'bride' | 'groom';
   bride: Person;
   groom: Person;
   /** When the main ceremony (the wedding or the engagement) starts. */

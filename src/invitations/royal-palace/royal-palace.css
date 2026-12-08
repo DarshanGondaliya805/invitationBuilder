@@ -792,6 +792,39 @@
   transform-origin: 50% 0;
 }
 
+/* A card without a colour lets the one behind show through. */
+.rp-card {
+  --card: linear-gradient(170deg, #8a1f3d, #3d0a22);
+}
+
+.rp-card-engagement {
+  --card: linear-gradient(170deg, #b8456b, #5c1535);
+}
+
+.rp-card-mandap {
+  --card: linear-gradient(170deg, #b84a16, #5c1d06);
+}
+
+.rp-card-griha {
+  --card: linear-gradient(170deg, #8f1f26, #42070c);
+}
+
+.rp-card-mameru {
+  --card: linear-gradient(170deg, #1d6a45, #082d1c);
+}
+
+.rp-card-garba {
+  --card: linear-gradient(170deg, #2a458f, #0d173f);
+}
+
+.rp-card-jaan {
+  --card: linear-gradient(170deg, #17757a, #07333a);
+}
+
+.rp-card-dinner {
+  --card: linear-gradient(170deg, #96660f, #452a04);
+}
+
 .rp-card-mehndi {
   --card: linear-gradient(170deg, #226f49, #0a3022);
 }

@@ -10,6 +10,7 @@ import { useWords } from '../shared/lang';
 import { Glow } from '../shared/Glow';
 import { Ornament } from '../shared/Ornament';
 import { ScratchDate } from '../shared/ScratchDate';
+import { Roots } from '../shared/Family';
 import { Edge } from '../shared/Edge';
 
 /** The couple, then the formal invitation framed by bouquets that grow in from the corners. */
@@ -58,9 +59,11 @@ export const Card = ({ data, onDate }: { data: WeddingInvitation; onDate: () => 
         </p>
         <h2>{data.bride.name}</h2>
         <p className="fg-family">{data.bride.family}</p>
+        <Roots person={data.bride} className="fg-family x-root" />
         <p>{t.wed.with}</p>
         <h2>{data.groom.name}</h2>
         <p className="fg-family">{data.groom.family}</p>
+        <Roots person={data.groom} className="fg-family x-root" />
         <ScratchDate foil={['#d98fa0','#fbe0dc','#c9a6d8','#fff0e8','#d5879c']} ink="#4d1830" onReveal={onDate}>
           <div className="fg-date">
             <span>{date.weekday}</span>
@@ -70,6 +73,7 @@ export const Card = ({ data, onDate }: { data: WeddingInvitation; onDate: () => 
             </span>
           </div>
         </ScratchDate>
+        {data.card?.tithi && <p className="x-tithi">{data.card.tithi}</p>}
         <p>
           {t.wed.timeAt(clockTime(data.weddingAt, language), data.venue.name)}
           <br />

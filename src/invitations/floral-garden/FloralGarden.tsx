@@ -7,18 +7,18 @@ import { occasionOf } from '../occasion';
 import { Petals, type PetalsHandle } from '../shared/Petals';
 import { ScrollTrigger } from '../shared/gsap';
 import { useMusic } from '../shared/useMusic';
-import { Card } from './Card';
 import { Countdown } from './Countdown';
 import { Events } from './Events';
 import { Finale } from './Finale';
 import { Gate } from './Gate';
-import { Hero } from './Hero';
 import { Moments } from './Moments';
 import { Reply } from './Reply';
 import { Story } from './Story';
 import { art } from './art';
 import './floral-garden.css';
 import { useWords } from '../shared/lang';
+import { KankotriCover, KankotriLetter } from '../shared/KankotriScenes';
+import { Family } from '../shared/Family';
 
 /** Blush, ivory and wisteria petals. */
 const petalColors = [
@@ -35,7 +35,7 @@ export const FloralGarden = ({ data, onReply, music: hasMusic = true, replies = 
   const music = useMusic();
   const { t, language } = useWords();
 
-  for (const { src } of [art.curtainLeft, art.curtainRight, art.morning, art.canopy]) preload(src, { as: 'image' });
+  for (const { src } of [art.curtainLeft, art.curtainRight]) preload(src, { as: 'image' });
 
   // A reload should start at the closed curtain, not halfway through the garden.
   useEffect(() => {
@@ -81,12 +81,13 @@ export const FloralGarden = ({ data, onReply, music: hasMusic = true, replies = 
         />
       )}
       <div className="fg-page">
-        <Hero data={data} revealed={revealed} />
-        <Card data={data} onDate={() => petals.current?.burst()} />
+        <KankotriCover data={data} revealed={revealed} hint={t.wed.scrollGarden} onBless={() => petals.current?.burst()} />
+        <KankotriLetter data={data} onDate={() => petals.current?.burst()} couple={art.couple.src} />
         {data.story.length > 0 && <Story chapters={data.story} />}
         <Events events={data.events} />
         <Countdown to={data.weddingAt} title={t.couple[occasionOf(data)].countdown} />
         <Moments photos={data.photos} />
+        <Family card={data.card} />
         {replies && (
           <Reply city={data.city} replyBy={data.rsvpBy} onSend={onReply} onYes={() => petals.current?.burst()} />
         )}

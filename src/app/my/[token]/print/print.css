@@ -119,26 +119,10 @@
   pointer-events: none;
 }
 
-/* The flowers sit behind the words: their boxes are not see-through. */
+/* Pictures sit behind the words: their boxes are not see-through. */
 .pr-paper > :not(img) {
   position: relative;
   z-index: 1;
-}
-
-.pr-flowers {
-  position: absolute;
-  top: 0;
-  width: 38mm;
-}
-
-.pr-flowers-left {
-  left: 0;
-  scale: 1 -1;
-}
-
-.pr-flowers-right {
-  right: 0;
-  scale: -1 -1;
 }
 
 .pr-hosts {
@@ -173,64 +157,10 @@
   font-size: 26pt;
 }
 
-.pr-couple {
-  position: absolute;
-  bottom: 7mm;
-  left: 50%;
-  height: 82mm;
-  translate: -50% 0;
-}
-
 .pr h3 {
   color: #8c1c28;
   font-size: 20pt;
   line-height: 1.25;
-}
-
-/* ---------- ceremonies ---------- */
-
-.pr-events ul {
-  display: grid;
-  gap: 2.5mm;
-  margin-top: 6mm;
-  list-style: none;
-  text-align: left;
-}
-
-.pr-events li {
-  display: grid;
-  grid-template-columns: 29mm 1fr;
-  align-items: center;
-  gap: 5mm;
-}
-
-.pr-events li img {
-  width: 29mm;
-  height: 29mm;
-  object-fit: contain;
-}
-
-.pr-events h4 {
-  color: #8c1c28;
-  font-size: 14pt;
-  line-height: 1.3;
-}
-
-.pr-events li p {
-  font-size: 10pt;
-  line-height: 1.4;
-}
-
-.pr-dress {
-  color: #8c1c28;
-}
-
-.pr-elephant {
-  position: absolute;
-  bottom: 12mm;
-  left: 50%;
-  width: 80mm;
-  translate: -50% 0;
 }
 
 /* ---------- photos ---------- */
@@ -369,10 +299,6 @@
 
 .pr-floral .pr-cover p {
   font-size: 13pt;
-}
-
-.pr-floral .pr-elephant {
-  width: 56mm;
 }
 
 /* ---------- Balloon Party ---------- */

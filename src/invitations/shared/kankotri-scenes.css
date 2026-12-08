@@ -1,0 +1,420 @@
+/* The painted kankotri inside the animated invitation. */
+.x-kk-cover.is-royal,
+.x-kk-page.is-royal {
+  --kk-deep: #7d1220;
+  --kk-gold: #a9761f;
+  --kk-ink: #3d1510;
+  --kk-paper: #f8ecd5;
+}
+
+.x-kk-cover.is-floral,
+.x-kk-page.is-floral {
+  --kk-deep: #9c2f57;
+  --kk-gold: #6f8a5c;
+  --kk-ink: #2f4034;
+  --kk-paper: #fdf4ec;
+}
+
+.x-kk-cover,
+.x-kk-page {
+  position: relative;
+  overflow: hidden;
+  background: var(--kk-paper);
+  color: var(--kk-ink);
+  text-align: center;
+}
+
+/* Sizes below follow the width of the card, on any phone. */
+.x-kk-page,
+.x-kk-stage {
+  container-type: inline-size;
+}
+
+/* The card fills the screen. A tall phone trims the side borders, never the words. */
+.x-kk-cover {
+  height: max(100svh, calc(var(--col, 100vw) * 1.5));
+}
+
+.x-kk-card {
+  display: flex;
+  justify-content: center;
+  height: 100%;
+}
+
+.x-kk-stage {
+  position: relative;
+  flex: none;
+  height: 100%;
+  aspect-ratio: 2 / 3;
+}
+
+.x-kk-cover .x-kk-hint {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  z-index: 3;
+  width: max-content;
+  max-width: 68%;
+  translate: -50% 0;
+  border: 1px solid var(--kk-gold);
+  border-radius: 99px;
+  padding: 6px 18px;
+  background: var(--kk-paper);
+  color: var(--kk-deep);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.x-kk-stage .x-kk-painting {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.x-kk-words {
+  position: absolute;
+  inset: 14% 21% 23%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  line-height: 1.45;
+}
+
+.is-floral .x-kk-words {
+  inset: 11% 17% 28%;
+}
+
+.x-kk-ganesh {
+  flex: none;
+  width: 30%;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: radial-gradient(closest-side, rgb(255 196 70 / 0.55), transparent);
+  cursor: pointer;
+  animation: x-kk-breathe 3.6s ease-in-out infinite;
+}
+
+.x-kk-ganesh img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.x-kk-cover p,
+.x-kk-cover h2 {
+  margin: 0;
+}
+
+.x-kk-om {
+  color: var(--kk-deep);
+  font-weight: 600;
+}
+
+.x-kk-cover .x-kk-om {
+  font-size: 3.9cqw;
+}
+
+.x-kk-deity {
+  color: var(--kk-gold);
+  font-size: 3.4cqw;
+  font-weight: 600;
+}
+
+.x-kk-shloka {
+  font-size: 2.9cqw;
+  white-space: pre-line;
+}
+
+.x-kk-cover .x-kk-shubh {
+  margin-block: 2cqw 0;
+  color: var(--kk-deep);
+  font-family: var(--font-card), serif;
+  font-weight: 400;
+  font-size: 10cqw;
+  line-height: 1.45;
+}
+
+.x-kk-cover .x-kk-name {
+  color: var(--kk-deep);
+  font-family: var(--font-card), serif;
+  font-size: min(8cqw, calc(80cqw / var(--name-length)));
+  line-height: 1.45;
+}
+
+/* The English script letters are small for their size. */
+.x-kk-cover .x-kk-name:lang(en) {
+  font-size: min(10.5cqw, calc(100cqw / var(--name-length)));
+  line-height: 1.25;
+}
+
+.x-kk-with {
+  color: var(--kk-gold);
+  font-size: 3.6cqw;
+}
+
+.x-kk-cover .x-kk-date {
+  margin-top: 1.5cqw;
+  font-size: 3.8cqw;
+  font-weight: 600;
+}
+
+/* The oil lamps of the palace and the hanging lamps of the garden. */
+.x-kk-flame {
+  position: absolute;
+  width: 15cqw;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 214 120 / 0.9), rgb(255 160 40 / 0.35) 40%, transparent);
+  mix-blend-mode: screen;
+  animation: x-kk-flicker 1.7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.x-kk-flame.is-left {
+  top: 72.5%;
+  left: 8.5%;
+}
+
+.x-kk-flame.is-right {
+  top: 72.5%;
+  left: 91.5%;
+  animation-delay: -0.8s;
+}
+
+.is-floral .x-kk-flame {
+  top: 18%;
+}
+
+.is-floral .x-kk-flame.is-left {
+  left: 23%;
+}
+
+.is-floral .x-kk-flame.is-right {
+  left: 77%;
+}
+
+@keyframes x-kk-flicker {
+  from {
+    opacity: 0.45;
+    scale: 0.85;
+  }
+  to {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+
+@keyframes x-kk-breathe {
+  50% {
+    scale: 1.05;
+  }
+}
+
+/* ---------- the letter ---------- */
+
+/* A woven border where one painting meets the next, so there is no bare cut. */
+.x-kk-band {
+  position: relative;
+  z-index: 1;
+  height: 18px;
+  border-block: 3px double #e9c46a;
+  background:
+    radial-gradient(circle, #f6d98a 2.5px, transparent 3px) 0 50% / 18px 100% repeat-x,
+    var(--kk-deep);
+}
+
+.x-kk-edge {
+  background-repeat: no-repeat;
+  background-position-x: center;
+  background-size: 100% auto;
+}
+
+.x-kk-edge.is-top {
+  aspect-ratio: 100 / 30;
+  background-position-y: top;
+}
+
+.x-kk-edge.is-bottom {
+  aspect-ratio: 100 / 39;
+  background-position-y: bottom;
+  /* Fades into the plain paper above it. */
+  mask-image: linear-gradient(transparent, #000 22%);
+}
+
+.x-kk-sheet {
+  position: relative;
+  margin-block: -12cqw -4cqw;
+}
+
+/* Flower strings that carry the painted corners down the page. */
+.x-kk-string {
+  position: absolute;
+  top: 2cqw;
+  bottom: 6cqw;
+  width: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='34'%3E%3Cpath d='M11 0V34' stroke='%23a9761f'/%3E%3Cpath d='M11 24C6 22 3 25 2 29C7 30 10 28 11 24C12 28 15 30 20 29C19 25 16 22 11 24Z' fill='%234f7a3a'/%3E%3Cg fill='%23ef8a17'%3E%3Ccircle cx='11' cy='5' r='4'/%3E%3Ccircle cx='17' cy='9' r='4'/%3E%3Ccircle cx='17' cy='15' r='4'/%3E%3Ccircle cx='11' cy='19' r='4'/%3E%3Ccircle cx='5' cy='15' r='4'/%3E%3Ccircle cx='5' cy='9' r='4'/%3E%3C/g%3E%3Ccircle cx='11' cy='12' r='7' fill='%23f7a823'/%3E%3Ccircle cx='11' cy='12' r='3' fill='%23ffd257'/%3E%3C/svg%3E") repeat-y;
+}
+
+.is-floral .x-kk-string {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='34'%3E%3Cpath d='M11 0V34' stroke='%238aa276'/%3E%3Cpath d='M11 24C6 22 3 25 2 29C7 30 10 28 11 24C12 28 15 30 20 29C19 25 16 22 11 24Z' fill='%2392ab7c'/%3E%3Cg fill='%23f3b6c3'%3E%3Ccircle cx='11' cy='6' r='5'/%3E%3Ccircle cx='17' cy='11' r='5'/%3E%3Ccircle cx='15' cy='17' r='5'/%3E%3Ccircle cx='7' cy='17' r='5'/%3E%3Ccircle cx='5' cy='11' r='5'/%3E%3C/g%3E%3Ccircle cx='11' cy='12' r='4' fill='%23fff3c9'/%3E%3C/svg%3E");
+}
+
+.x-kk-string.is-left {
+  left: 6px;
+}
+
+.x-kk-string.is-right {
+  right: 6px;
+}
+
+.x-kk-letter {
+  position: relative;
+  padding-inline: 11cqw;
+  line-height: 1.75;
+}
+
+.x-kk-letter p,
+.x-kk-letter h3 {
+  margin: 0 0 12px;
+}
+
+.x-kk-letter .x-kk-om {
+  color: var(--kk-deep);
+  font-size: 1.15rem;
+}
+
+.x-kk-child {
+  margin-block: 8px 20px;
+}
+
+.x-kk-letter .x-kk-name {
+  margin-bottom: 2px;
+  color: var(--kk-deep);
+  font-family: var(--font-card), serif;
+  font-weight: 400;
+  font-size: min(12cqw, calc(112cqw / var(--name-length)));
+  line-height: 1.5;
+}
+
+.x-kk-letter .x-kk-family {
+  color: var(--kk-deep);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.x-kk-roots {
+  border-block: 1px solid color-mix(in srgb, var(--kk-gold) 55%, transparent);
+  padding-block: 8px;
+}
+
+.x-kk-letter .x-kk-root {
+  margin: 0;
+  font-size: 0.85rem;
+  text-wrap: balance;
+}
+
+.x-kk-join {
+  position: relative;
+  margin-block: 4px 12px;
+}
+
+.x-kk-join .x-kk-mandala {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 70cqw;
+  height: 70cqw;
+  translate: -50% -50%;
+  fill: none;
+  stroke: var(--kk-gold);
+  stroke-width: 0.8;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.x-kk-divider {
+  display: block;
+  width: 58%;
+  margin: 4px auto 10px;
+  fill: var(--kk-gold);
+  stroke: var(--kk-gold);
+  stroke-width: 1;
+}
+
+.x-kk-letter .x-kk-joining {
+  position: relative;
+  margin: 0;
+  color: var(--kk-deep);
+  font-family: var(--font-card), serif;
+  font-size: 1.9rem;
+}
+
+/* The day, in an arched frame of its own. */
+.x-kk-muhurat {
+  margin-block: 10px 22px;
+  border: 1px solid var(--kk-gold);
+  border-radius: 40cqw 40cqw 14px 14px / 22cqw 22cqw 14px 14px;
+  outline: 3px double var(--kk-gold);
+  outline-offset: 4px;
+  padding: 11cqw 12px 14px;
+  background: color-mix(in srgb, #fff 55%, var(--kk-paper));
+}
+
+.x-kk-letter .x-kk-muhurat h3 {
+  color: var(--kk-deep);
+  font-family: var(--font-card), serif;
+  font-weight: 400;
+  font-size: 1.7rem;
+  line-height: 1.4;
+}
+
+.x-kk-letter .x-kk-place {
+  margin: 10px 0 0;
+  font-weight: 600;
+}
+
+.x-kk-when {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+}
+
+.x-kk-when strong {
+  border-inline: 1px solid var(--kk-gold);
+  padding-inline: 14px;
+  color: var(--kk-deep);
+  font-size: 2.8rem;
+  line-height: 1.25;
+}
+
+.x-kk-letter .x-kk-hosts {
+  color: var(--kk-deep);
+  font-family: var(--font-card), serif;
+  font-size: 1.45rem;
+}
+
+.x-kk-couple {
+  display: block;
+  width: 62%;
+  height: auto;
+  margin: 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .x-kk-ganesh,
+  .x-kk-flame {
+    animation: none;
+  }
+}
+
+.x-kk-letter .x-kk-after {
+  margin-top: -12px;
+  color: var(--kk-deep);
+  font-weight: 600;
+  font-size: 1.2rem;
+}

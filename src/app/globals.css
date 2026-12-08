@@ -55,3 +55,16 @@ main.pr[lang='gu'],
 main.pr[lang='hi'] {
   font-family: var(--font-body), serif;
 }
+
+/* The big words on a kankotri: "શુભ વિવાહ" and the couple's names. */
+main {
+  --font-card: var(--font-script);
+}
+
+main[lang='gu'] {
+  --font-card: var(--font-gu-card);
+}
+
+main[lang='hi'] {
+  --font-card: var(--font-devanagari);
+}

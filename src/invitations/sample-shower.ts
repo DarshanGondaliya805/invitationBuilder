@@ -24,5 +24,10 @@ export const sampleShower: BabyShowerInvitation = {
     address: 'Old Padra Road, Vadodara',
     mapsQuery: 'Old Padra Road, Vadodara',
   },
+  card: {
+    inviters: ['Shah family', 'Desai family'],
+    children: ['Vivaan', 'Anaya'],
+    contacts: ['Harsh - 00000 00000'],
+  },
   rsvpBy: '2027-02-14T00:00:00+05:30',
 };

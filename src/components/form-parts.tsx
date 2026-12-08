@@ -85,6 +85,45 @@ export const LanguageSection = ({ data }: { data?: Invitation }) => (
   </section>
 );
 
+type ListProps = { label: string; name: string; value?: string[]; placeholder?: string };
+
+const List = ({ label, name, value, placeholder }: ListProps) => (
+  <label className="fm-field">
+    <span>{label}</span>
+    <textarea name={name} rows={3} maxLength={800} defaultValue={value?.join('\n')} placeholder={placeholder} />
+  </label>
+);
+
+/** What a family prints on a kankotri. A birthday only asks for phone numbers. */
+export const CardSection = ({ data, party = false }: { data?: Invitation; party?: boolean }) => {
+  const card = data?.card;
+  return (
+    <section>
+      <h2>{party ? 'Contact details' : 'Kankotri details'}</h2>
+      <p className="fm-help">
+        All optional. Whatever you fill in is printed on the PDF and shown in the invitation. Write in the language you
+        chose above.
+      </p>
+      {!party && (
+        <>
+          <Field label="Family goddess or god (કુળદેવી)" name="card.deity" value={card?.deity} maxLength={60} placeholder="અંબે માતાજી" />
+          <Field label="Tithi and Vikram Samvat (તિથિ)" name="card.tithi" value={card?.tithi} maxLength={120} placeholder="વિ.સં. ૨૦૮૩, મહા સુદ પાંચમ, શુક્રવાર" />
+          <List label="Inviters (નિમંત્રક), one on each line" name="card.inviters" value={card?.inviters} placeholder={'શ્રી રમેશભાઈ પટેલ\nશ્રીમતી કવિતાબેન પટેલ'} />
+          <List label="Awaiting the guests (દર્શનાભિલાષી), one on each line" name="card.welcomers" value={card?.welcomers} />
+          <List label="Children of the family (ટહુકો), one on each line" name="card.children" value={card?.children} placeholder={'આરવ\nદિયા'} />
+          <Field label="The children's line (leave empty for the usual one)" name="card.tahuko" value={card?.tahuko} maxLength={120} placeholder="મારા કાકાના લગ્નમાં જરૂર જરૂર આવજો!" />
+          <List label="In loving memory (પુણ્ય સ્મરણ), one on each line" name="card.memory" value={card?.memory} />
+        </>
+      )}
+      <List label="Phone numbers for guests, one on each line" name="card.contacts" value={card?.contacts} placeholder="Rameshbhai - 98765 43210" />
+      <label className="fm-tick">
+        <input type="checkbox" name="card.noGifts" defaultChecked={card?.noGifts} />
+        Ask guests for blessings only, no gifts
+      </label>
+    </section>
+  );
+};
+
 export const VenueSection = ({ data }: { data?: Invitation }) => (
   <section>
     <h2>Venue</h2>

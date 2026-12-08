@@ -1,0 +1,729 @@
+/* The public website. Colours come from a wedding at home: kumkum, marigold, mango leaf. */
+.st {
+  --kumkum: #7d1220;
+  --night: #3d0713;
+  --marigold: #f6ac1e;
+  --leaf: #1f4a33;
+  --ivory: #fff6e4;
+  --ink: #2f1319;
+  --head: var(--font-gu-display), var(--font-devanagari), Georgia, serif;
+  overflow-x: clip;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-festive-body), var(--font-gu-body), sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+html:has(.st) {
+  scroll-behavior: smooth;
+}
+
+.st h1,
+.st h2,
+.st h3 {
+  font-family: var(--head);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.st h2 {
+  margin-bottom: 28px;
+  font-size: clamp(2rem, 6vw, 3rem);
+  text-align: center;
+}
+
+.st ul,
+.st ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st a {
+  color: inherit;
+}
+
+.st :focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 3px;
+}
+
+.st-wrap {
+  width: min(1100px, 100% - 36px);
+  margin-inline: auto;
+}
+
+.st section {
+  scroll-margin-top: 64px;
+}
+
+.st .st-button {
+  display: inline-block;
+  border: 2px solid var(--marigold);
+  border-radius: 999px;
+  padding: 12px 26px;
+  background: var(--marigold);
+  color: var(--night);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.st .st-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(61 7 19 / 0.25);
+}
+
+.st .st-button.is-quiet {
+  background: transparent;
+  color: inherit;
+}
+
+.st .st-button.is-small {
+  padding: 7px 18px;
+  font-size: 0.95rem;
+}
+
+.st-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.st-small {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* ---------- top bar ---------- */
+
+.st-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--night);
+  color: var(--ivory);
+}
+
+.st-top .st-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 60px;
+}
+
+.st .st-brand {
+  color: var(--marigold);
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 1.6rem;
+  text-decoration: none;
+}
+
+.st-top nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.st-top nav a:not(.st-button) {
+  text-decoration: none;
+}
+
+@media (max-width: 620px) {
+  .st-top nav a[href^='#'] {
+    display: none;
+  }
+}
+
+/* ---------- first screen ---------- */
+
+.st-hero {
+  position: relative;
+  background:
+    radial-gradient(circle at 75% 35%, rgb(246 172 30 / 0.22), transparent 45%),
+    linear-gradient(var(--night), var(--kumkum));
+  color: var(--ivory);
+  padding: 36px 0 56px;
+}
+
+.st-petals {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.st-hero-grid {
+  display: grid;
+  gap: 36px;
+  align-items: center;
+}
+
+@media (min-width: 880px) {
+  .st-hero-grid {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+.st .st-hero h1 {
+  margin-bottom: 14px;
+  color: #ffe3a1;
+  font-size: clamp(2.5rem, 8vw, 4.2rem);
+}
+
+.st-hero-words > p {
+  max-width: 34em;
+  margin-bottom: 18px;
+}
+
+.st-try {
+  margin: 0 0 22px;
+  border: 1px solid rgb(255 227 161 / 0.4);
+  border-radius: 18px;
+  padding: 14px 16px 16px;
+}
+
+.st-try legend {
+  padding-inline: 8px;
+  color: #ffe3a1;
+}
+
+.st-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.st-chips input {
+  position: absolute;
+  opacity: 0;
+}
+
+.st-chips span {
+  display: block;
+  border: 1.5px solid rgb(255 227 161 / 0.6);
+  border-radius: 999px;
+  padding: 5px 16px;
+  cursor: pointer;
+}
+
+.st-chips input:checked + span {
+  background: var(--ivory);
+  color: var(--night);
+}
+
+.st-chips input:focus-visible + span {
+  outline: 3px solid var(--marigold);
+}
+
+.st-names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.st-names input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--ivory);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* ---------- the card behind its doors ---------- */
+
+.st-stage {
+  position: relative;
+  width: min(340px, 100%);
+  margin-inline: auto;
+  aspect-ratio: 17 / 26;
+  perspective: 1300px;
+}
+
+.st-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 170px 170px 16px 16px;
+  padding: 62px 18px 18px;
+  background: radial-gradient(circle at 50% 30%, #fffdf5, #fbebc8);
+  box-shadow: inset 0 0 0 6px #fbebc8, inset 0 0 0 8px #b8863b, 0 30px 60px rgb(0 0 0 / 0.5);
+  color: var(--kumkum);
+  text-align: center;
+  line-height: 1.35;
+}
+
+.st-card-toran {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 86px;
+  object-fit: cover;
+  object-position: top;
+  transform-origin: top;
+  animation: st-sway 5s ease-in-out infinite alternate;
+}
+
+.st-card-ganesh {
+  width: 46%;
+  height: auto;
+  margin-top: 18px;
+  filter: drop-shadow(0 0 18px rgb(246 172 30 / 0.65));
+}
+
+.st-card-om {
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+.st-card-shubh {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 1.35rem;
+}
+
+.st-card-names {
+  display: grid;
+  margin-block: 4px;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 2.1rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.st-card-names small {
+  font-size: 0.95rem;
+}
+
+.st-card-names span {
+  animation: st-pop 0.35s ease-out;
+}
+
+.st-card-date {
+  font-size: 0.95rem;
+}
+
+.st-card-city {
+  font-size: 0.9rem;
+}
+
+.st-door {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+  backface-visibility: hidden;
+  animation: st-open 2.2s 0.9s cubic-bezier(0.7, 0, 0.25, 1) forwards;
+  pointer-events: none;
+}
+
+.st-door-left {
+  left: 0;
+  border-radius: 170px 0 0 16px;
+  transform-origin: left;
+  --swing: -105deg;
+}
+
+.st-door-right {
+  right: 0;
+  border-radius: 0 170px 16px 0;
+  transform-origin: right;
+  --swing: 105deg;
+}
+
+@keyframes st-open {
+  to {
+    transform: rotateY(var(--swing));
+    visibility: hidden;
+  }
+}
+
+@keyframes st-sway {
+  from {
+    transform: skewX(-1.2deg);
+  }
+  to {
+    transform: skewX(1.2deg);
+  }
+}
+
+@keyframes st-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+}
+
+/* ---------- designs ---------- */
+
+.st-designs {
+  padding: 64px 0;
+}
+
+.st-designs ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 40px 22px;
+}
+
+.st-designs li {
+  text-align: center;
+}
+
+.st-designs h3 {
+  margin-top: 14px;
+  color: var(--kumkum);
+  font-size: 1.6rem;
+}
+
+.st .st-samples {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 10px;
+  margin-block: 6px 12px;
+  font-size: 0.95rem;
+}
+
+.st-phone {
+  display: block;
+  width: min(230px, 100%);
+  margin-inline: auto;
+  border: 7px solid #221016;
+  border-radius: 30px;
+  background: #221016;
+  box-shadow: 0 18px 34px rgb(61 7 19 / 0.28);
+  transition: transform 0.25s;
+}
+
+.st-phone:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.st-phone span {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 23px;
+  aspect-ratio: 375 / 760;
+}
+
+.st-phone img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Each little phone shows the closed invitation, then what is inside, again and again. */
+.st-phone img + img {
+  animation: st-peek 7s ease-in-out infinite;
+}
+
+@keyframes st-peek {
+  0%,
+  35% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  50%,
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- PDF ---------- */
+
+.st-pdf {
+  padding: 64px 0;
+  background: var(--leaf);
+  color: var(--ivory);
+}
+
+.st-pdf-grid {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (min-width: 880px) {
+  .st-pdf-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.st .st-pdf h2 {
+  color: #ffe3a1;
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+.st-pdf p {
+  margin-bottom: 14px;
+}
+
+.st-pdf li {
+  position: relative;
+  padding: 7px 0 7px 28px;
+}
+
+.st-pdf li::before {
+  content: '';
+  position: absolute;
+  top: 0.95em;
+  left: 4px;
+  width: 11px;
+  height: 11px;
+  border-radius: 0 50% 50% 50%;
+  rotate: 45deg;
+  background: var(--marigold);
+}
+
+.st-sheets {
+  position: relative;
+  width: min(460px, 100%);
+  margin-inline: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.st-sheets img {
+  position: absolute;
+  top: 8%;
+  left: 22%;
+  width: 56%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 16px 36px rgb(0 0 0 / 0.45);
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.st-sheets img:nth-child(1) {
+  transform: translateX(-36%) rotate(-9deg);
+}
+
+.st-sheets img:nth-child(2) {
+  transform: translateX(36%) rotate(9deg);
+}
+
+/* The pages start as one stack and fan out when they are reached. */
+.st-sheets.is-waiting img {
+  transform: none;
+}
+
+/* ---------- steps ---------- */
+
+.st-steps {
+  padding: 64px 0;
+}
+
+.st-steps ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+  counter-reset: step;
+}
+
+.st-steps li {
+  border-top: 3px solid var(--marigold);
+  padding-top: 14px;
+  counter-increment: step;
+}
+
+.st-steps h3 {
+  margin-bottom: 4px;
+  color: var(--kumkum);
+  font-size: 1.5rem;
+}
+
+.st-steps h3::before {
+  content: counter(step) '. ';
+}
+
+/* ---------- price ---------- */
+
+.st-price {
+  padding: 64px 0;
+  background: #fbe6b8;
+  text-align: center;
+}
+
+.st-price .st-wrap > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 18px;
+  align-items: stretch;
+  margin-bottom: 18px;
+}
+
+.st-price .st-wrap > ul > li {
+  border-radius: 90px 90px 16px 16px;
+  padding: 34px 22px 24px;
+  background: var(--ivory);
+}
+
+.st-price .st-wrap > ul > li.is-middle {
+  background: var(--kumkum);
+  color: var(--ivory);
+}
+
+.st-price h3 {
+  font-size: 1.5rem;
+}
+
+.st .st-rupees {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 3rem;
+  line-height: 1.2;
+}
+
+.st-price li li {
+  border-top: 1px solid rgb(184 134 59 / 0.4);
+  padding: 8px 0;
+}
+
+.st-price .st-actions {
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.st .st-price .st-button {
+  background: var(--kumkum);
+  border-color: var(--kumkum);
+  color: var(--ivory);
+}
+
+/* ---------- questions and footer ---------- */
+
+.st-faq {
+  padding: 64px 0;
+}
+
+.st-faq .st-wrap {
+  width: min(720px, 100% - 36px);
+}
+
+.st-faq details {
+  border-bottom: 1px solid rgb(184 134 59 / 0.5);
+  padding: 14px 0;
+}
+
+.st-faq summary {
+  cursor: pointer;
+  color: var(--kumkum);
+  font-weight: 600;
+}
+
+.st-faq details p {
+  padding-top: 8px;
+}
+
+.st-foot {
+  background: var(--night);
+  color: var(--ivory);
+  padding: 30px 0;
+}
+
+.st-foot .st-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.st-foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
+}
+
+/* ---------- motion ---------- */
+
+.st .is-waiting:not(.st-sheets) {
+  opacity: 0;
+  translate: 0 28px;
+}
+
+.st .is-here {
+  transition: opacity 0.7s, translate 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.st) {
+    scroll-behavior: auto;
+  }
+
+  .st-door {
+    display: none;
+  }
+
+  .st-card-toran,
+  .st-card-names span,
+  .st-phone img + img {
+    animation: none;
+  }
+
+  .st-phone img + img {
+    opacity: 0;
+  }
+
+  .st .is-waiting:not(.st-sheets) {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* On a phone the card comes before the name boxes, so typing shows on it. */
+@media (max-width: 879px) {
+  .st-hero-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .st-hero-words {
+    display: contents;
+  }
+
+  .st-hero-grid h1,
+  .st-hero-words > p {
+    align-self: flex-start;
+  }
+
+  .st-stage {
+    order: 1;
+    flex: none;
+    width: 340px;
+    margin-bottom: 26px;
+    zoom: 0.72;
+  }
+
+  .st-try,
+  .st-hero-words > .st-actions,
+  .st-hero-words > .st-small {
+    order: 2;
+    width: 100%;
+  }
+}

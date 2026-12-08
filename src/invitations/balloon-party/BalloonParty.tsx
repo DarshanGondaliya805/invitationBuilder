@@ -18,6 +18,7 @@ import { Reply } from './Reply';
 import { Story } from './Story';
 import { art, balloons } from './art';
 import './balloon-party.css';
+import { Family } from '../shared/Family';
 import { useWords } from '../shared/lang';
 
 const confetti = [
@@ -84,6 +85,7 @@ export const BalloonParty = ({ data, onReply, music: hasMusic = true, replies = 
         <Countdown to={data.startsAt} />
         <Cake child={data.child} age={data.age} onWish={burst} />
         <Moments child={data.child} photos={data.photos} />
+        <Family card={data.card} />
         {replies && <Reply child={data.child} replyBy={data.rsvpBy} onSend={onReply} onYes={burst} />}
         <Finale data={data} onReplay={replay} />
       </div>

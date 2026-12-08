@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PlanPicker } from '@/components/PlanPicker';
 import { Shell } from '@/components/Shell';
+import { Remember } from '@/components/site/Resume';
 import { copy, findLanguage } from '@/invitations/copy';
 import { longDate } from '@/invitations/format';
+import { hostsFirst } from '@/invitations/kankotri';
 import { occasionOf } from '@/invitations/occasion';
-import { isBabyShower, isBirthday } from '@/invitations/types';
+import { isBabyShower, isBirthday, type WeddingInvitation } from '@/invitations/types';
 import { LINK_DAYS } from '@/lib/expiry';
 import { paymentMode } from '@/lib/payments';
 import { includesFor, leftOut, planOf, plans, suggestedPlan } from '@/lib/plans';
@@ -21,6 +23,10 @@ export default async function MyInvitationPage({ params }: { params: Promise<{ t
   const { token, slug, pin, data, expiresAt } = invitation;
   // This page is in English; the message for guests is in the invitation's language.
   const t = copy[findLanguage(data.language)];
+  const names = (wedding: WeddingInvitation) => {
+    const { bride, groom } = hostsFirst(wedding);
+    return [bride.name, groom.name] as const;
+  };
   const text = isBirthday(data)
     ? { ready: `${data.child}'s invitation is ready`, noun: 'party', invite: t.party.invitation(data.child, data.age) }
     : isBabyShower(data)
@@ -30,9 +36,9 @@ export default async function MyInvitationPage({ params }: { params: Promise<{ t
           invite: t.shower.invitation(data.mother, t.shower.names[data.ceremony] ?? data.ceremony),
         }
       : {
-          ready: `${data.bride.name} and ${data.groom.name}, your invitation is ready`,
+          ready: `${names(data).join(' and ')}, your invitation is ready`,
           noun: occasionOf(data),
-          invite: t.wed.invitation(t.couple[occasionOf(data)].noun, t.wed.and(data.bride.name, data.groom.name)),
+          invite: t.wed.invitation(t.couple[occasionOf(data)].noun, t.wed.and(...names(data))),
         };
   const actions = (
     <>
@@ -47,7 +53,8 @@ export default async function MyInvitationPage({ params }: { params: Promise<{ t
 
   if (!slug) {
     return (
-      <Shell title={text.ready}>
+      <Shell title={text.ready} home>
+        <Remember token={token} />
         <p>
           Pay once to get your link, PIN and PDF. The link stays open for {LINK_DAYS} days, or until a week after the
           {' '}{text.noun} if that is later.
@@ -78,7 +85,8 @@ export default async function MyInvitationPage({ params }: { params: Promise<{ t
   const people = answers.reduce((total, reply) => total + reply.guests, 0);
 
   return (
-    <Shell title="Your link is live">
+    <Shell title="Your link is live" home>
+      <Remember token={token} />
       <div className="fm-share">
         <p>
           Link

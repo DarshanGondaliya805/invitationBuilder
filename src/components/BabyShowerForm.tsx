@@ -2,7 +2,7 @@
 
 import type { BabyShowerInvitation } from '@/invitations/types';
 import { showerNames, showerPaintingNames, showerPaintings } from '@/lib/fields';
-import { Field, GallerySection, LanguageSection, SendRow, StorySection, VenueSection, local, useSave } from './form-parts';
+import { Field, GallerySection, LanguageSection, SendRow, StorySection, VenueSection, local, useSave, CardSection } from './form-parts';
 
 export const BabyShowerForm = ({ token, data }: { token?: string; data?: BabyShowerInvitation }) => {
   const { problem, busy, submit } = useSave(token);
@@ -34,6 +34,7 @@ export const BabyShowerForm = ({ token, data }: { token?: string; data?: BabySho
       </section>
 
       <VenueSection data={data} />
+      <CardSection data={data} />
       <StorySection
         data={data}
         title="Your story"

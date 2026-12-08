@@ -1,0 +1,397 @@
+/* The kankotri pages. Colours change with the painting behind them. */
+.pr {
+  --kt-deep: #7d1220;
+  --kt-gold: #a9761f;
+  --kt-paper: #fbf0da;
+  --kt-ink: #3d1510;
+  --kt-display: var(--font-display), Georgia, serif;
+}
+
+.pr.kt-floral {
+  --kt-deep: #9c2f57;
+  --kt-gold: #6f8a5c;
+  --kt-paper: #fdf4ec;
+  --kt-ink: #2f4034;
+}
+
+.pr[lang='gu'] {
+  --kt-display: var(--font-gu-display), serif;
+}
+
+.pr[lang='hi'] {
+  --kt-display: var(--font-devanagari), serif;
+}
+
+.pr.kt {
+  color: var(--kt-ink);
+  font-family: var(--font-body), serif;
+}
+
+.pr h4 {
+  margin: 0;
+}
+
+/* Words live in this box. Before printing, anything too tall is shrunk to fit it. */
+.pr .pr-page > .kt-fit {
+  position: absolute;
+  z-index: 1;
+  inset: 11mm 12mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Each painting leaves a different clear space. */
+.pr .pr-page.kt-cover > .kt-fit {
+  inset: 34mm 33mm 44mm;
+}
+
+.pr .pr-page.kt-painted.kt-page > .kt-fit {
+  inset: 18mm 16mm 44mm;
+}
+
+.pr.kt-floral .pr-page.kt-cover > .kt-fit {
+  inset: 33mm 26mm 52mm;
+}
+
+.pr.kt-floral .pr-page.kt-painted.kt-page > .kt-fit {
+  inset: 19mm 16mm 48mm;
+}
+
+.kt-flow {
+  width: 100%;
+}
+
+.kt-fill {
+  display: block;
+  flex: none;
+  height: 0;
+  max-width: 100%;
+  margin-top: 3mm;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+/* ---------- front ---------- */
+
+.kt-ganesh {
+  display: block;
+  width: 25mm;
+  margin: 0 auto 0.5mm;
+}
+
+.pr .kt-om {
+  color: var(--kt-deep);
+  font-family: var(--kt-display);
+  font-weight: 600;
+  font-size: 11pt;
+}
+
+.pr .kt-deity {
+  color: var(--kt-gold);
+  font-weight: 600;
+  font-size: 9pt;
+}
+
+.pr .kt-shloka {
+  font-size: 7.5pt;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.pr .kt-cover h3.kt-shubh {
+  margin-block: 2mm 1mm;
+  color: var(--kt-deep);
+  font-family: var(--font-card), serif;
+  font-size: 26pt;
+  line-height: 1.3;
+}
+
+.pr .kt-cover h1 {
+  margin-bottom: 2mm;
+  color: var(--kt-deep);
+  font-family: var(--font-card), serif;
+  font-size: min(23pt, calc(230pt / var(--name-length)));
+  line-height: 1.4;
+}
+
+.pr .kt-cover h1 span,
+.pr .kt-cover h1 small {
+  display: block;
+}
+
+.pr .kt-cover h1 small {
+  color: var(--kt-gold);
+  font-size: 0.55em;
+}
+
+.pr .kt-when {
+  font-weight: 600;
+  font-size: 11pt;
+}
+
+.pr .kt-cover .kt-hosts {
+  margin-top: 1.5mm;
+  color: var(--kt-deep);
+  font-family: var(--kt-display);
+  font-weight: 600;
+  font-size: 11.5pt;
+}
+
+.pr .kt-to {
+  display: flex;
+  align-items: flex-end;
+  gap: 2mm;
+  margin-top: 3mm;
+  font-size: 10pt;
+  text-align: left;
+}
+
+.kt-to i {
+  flex: 1;
+  border-bottom: 0.3mm dashed var(--kt-gold);
+}
+
+/* ---------- the letter ---------- */
+
+.pr .kt-letter {
+  margin-block: 2mm;
+  font-size: 10.5pt;
+  line-height: 1.65;
+}
+
+.pr .kt-person h2 {
+  color: var(--kt-deep);
+  font-family: var(--font-card), serif;
+  font-size: min(23pt, calc(260pt / var(--name-length)));
+  line-height: 1.45;
+}
+
+.pr .kt-person p {
+  font-size: 9pt;
+  line-height: 1.5;
+}
+
+.kt-person b {
+  color: var(--kt-deep);
+}
+
+.pr .kt-joining {
+  margin-block: 1.5mm;
+  color: var(--kt-deep);
+  font-family: var(--kt-display);
+  font-weight: 600;
+  font-size: 14pt;
+}
+
+.pr .kt-strong {
+  color: var(--kt-deep);
+  font-weight: 600;
+}
+
+/* ---------- ceremonies ---------- */
+
+/* A heading between two small flowers, as in || ટહુકો || */
+.pr .kt-title,
+.pr .kt-block h4,
+.pr .kt-tahuko h4 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5mm;
+  color: var(--kt-deep);
+  font-family: var(--font-card), serif;
+  line-height: 1.5;
+}
+
+.pr .kt-title {
+  font-size: 21pt;
+}
+
+.pr .kt-block h4,
+.pr .kt-tahuko h4 {
+  margin-bottom: 1mm;
+  font-size: 13pt;
+}
+
+.kt-title::before,
+.kt-title::after,
+.kt-block h4::before,
+.kt-block h4::after,
+.kt-tahuko h4::before,
+.kt-tahuko h4::after {
+  content: '❁';
+  color: var(--kt-gold);
+  font-size: 0.65em;
+}
+
+.pr .kt-events {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.5mm 0;
+  margin-top: 2mm;
+  list-style: none;
+}
+
+.kt-events li {
+  width: 50%;
+  padding-inline: 2mm;
+}
+
+.kt-events li:nth-child(even) {
+  border-left: 0.25mm solid var(--kt-gold);
+}
+
+.kt-events img {
+  display: block;
+  width: 20mm;
+  height: 20mm;
+  margin: 0 auto 1mm;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.pr .kt-events h4 {
+  color: var(--kt-deep);
+  font-family: var(--kt-display);
+  font-weight: 700;
+  font-size: 12pt;
+  line-height: 1.5;
+}
+
+.pr .kt-events p {
+  font-size: 8.5pt;
+  line-height: 1.5;
+}
+
+.pr .kt-dress {
+  color: var(--kt-deep);
+}
+
+
+/* ---------- family ---------- */
+
+.kt-block {
+  margin-bottom: 3.5mm;
+}
+
+.pr .kt-names {
+  list-style: none;
+  font-size: 9.5pt;
+}
+
+.kt-names.kt-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 3mm;
+}
+
+.kt-tahuko {
+  margin: 0 3mm 3.5mm;
+  border: 0.4mm dashed var(--kt-gold);
+  border-radius: 6mm;
+  padding: 2mm 4mm 3mm;
+}
+
+.pr .kt-note {
+  color: var(--kt-deep);
+  font-size: 9pt;
+}
+
+/* ---------- venue and link, on the cover painting ---------- */
+
+.pr .kt-cover h3.kt-venue {
+  color: var(--kt-deep);
+  font-family: var(--kt-display);
+  font-weight: 700;
+  font-size: 15pt;
+  line-height: 1.5;
+}
+
+.kt-cover .pr-code {
+  width: 33mm;
+  margin: 3mm auto 1.5mm;
+}
+
+.pr .kt-cover .pr-pin {
+  color: var(--kt-deep);
+}
+
+.pr .kt-cover .kt-flow > p {
+  line-height: 1.5;
+}
+
+/* Birthday and baby shower family pages keep a plain drawn border. */
+.pr .kt-plain {
+  padding: 0;
+  background: radial-gradient(circle at 50% 0, #fff9ec, transparent 55%), var(--kt-paper);
+}
+
+.pr .kt-plain::after {
+  display: none;
+}
+
+.kt-plain::before {
+  content: '';
+  position: absolute;
+  inset: 5mm;
+  border: 0.6mm solid var(--kt-gold);
+  outline: 0.2mm solid var(--kt-gold);
+  outline-offset: 1.2mm;
+  pointer-events: none;
+}
+
+.pr.pr-party {
+  --kt-deep: #6a4c9c;
+  --kt-gold: #e8a317;
+  --kt-paper: #fff9f0;
+}
+
+.pr.pr-shower {
+  --kt-deep: #a8231c;
+  --kt-gold: #c9962f;
+  --kt-paper: #fff8ea;
+}
+
+/* The pavilions of the garden painting come in a little at the foot of the cover. */
+.pr.kt-floral .kt-to {
+  margin-inline: 5mm;
+}
+
+.kt-divider {
+  display: block;
+  width: 42mm;
+  margin: 0.5mm auto;
+  fill: var(--kt-gold);
+  stroke: var(--kt-gold);
+  stroke-width: 1;
+}
+
+/* The day, in an arched frame of its own. */
+.kt-muhurat {
+  margin: 3.5mm 2mm 2mm;
+  border: 0.5mm double var(--kt-gold);
+  border-radius: 24mm 24mm 4mm 4mm / 9mm 9mm 4mm 4mm;
+  padding: 1.5mm 4mm 2.5mm;
+}
+
+.pr .kt-muhurat h4 {
+  color: var(--kt-deep);
+  font-family: var(--font-card), serif;
+  font-weight: 400;
+  font-size: 13pt;
+  line-height: 1.6;
+}
+
+.pr .kt-muhurat p {
+  font-size: 9.5pt;
+  line-height: 1.55;
+}
+
+.pr .kt-after {
+  color: var(--kt-deep);
+  font-weight: 600;
+  font-size: 11pt;
+}

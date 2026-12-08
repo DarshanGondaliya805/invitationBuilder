@@ -5,6 +5,7 @@ import {
   Hind_Vadodara,
   Lora,
   Marcellus,
+  Shrikhand,
   Mukta,
   Nunito,
   Petit_Formal_Script,
@@ -38,6 +39,10 @@ const gujarati = Rasa({ subsets: ['gujarati', 'latin'], variable: '--font-gu-dis
 const gujaratiBody = Hind_Vadodara({ weight: ['400', '600'], subsets: ['gujarati', 'latin'], variable: '--font-gu-body', preload: false });
 const gujaratiParty = Baloo_Bhai_2({ subsets: ['gujarati', 'latin'], variable: '--font-gu-party', preload: false });
 
+/** The lettering a Gujarati card uses for its big words. */
+// Mogra drops letters in words such as લગ્ન; this one keeps them.
+const gujaratiCard = Shrikhand({ weight: '400', subsets: ['gujarati', 'latin'], variable: '--font-gu-card', preload: false });
+
 export const metadata: Metadata = {
   title: 'Invitation',
   description: 'You are invited',
@@ -54,7 +59,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${script.variable} ${body.variable} ${devanagari.variable} ${gardenScript.variable} ${garden.variable} ${party.variable} ${partyBody.variable} ${festive.variable} ${festiveBody.variable} ${gujarati.variable} ${gujaratiBody.variable} ${gujaratiParty.variable}`}>
+    <html lang="en" className={`${script.variable} ${body.variable} ${devanagari.variable} ${gardenScript.variable} ${garden.variable} ${party.variable} ${partyBody.variable} ${festive.variable} ${festiveBody.variable} ${gujarati.variable} ${gujaratiBody.variable} ${gujaratiParty.variable} ${gujaratiCard.variable}`}>
       <body>{children}</body>
     </html>
   );

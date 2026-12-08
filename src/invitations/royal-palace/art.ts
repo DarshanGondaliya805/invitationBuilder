@@ -1,3 +1,4 @@
+import type { EventKind } from '../types';
 /** The design's paintings, with their pixel sizes so the page does not jump while they load. */
 const painting = (name: string, width: number, height: number) => ({
   src: `/art/royal-palace/${name}.webp`,
@@ -17,4 +18,4 @@ export const art = {
   elephant: painting('elephant', 760, 649),
 };
 
-export const ceremonyArt = (kind: string) => `/art/royal-palace/ceremony-${kind}.webp`;
+export const ceremonyArt = (kind: EventKind) => `/art/royal-palace/ceremony-${kind}.webp`;

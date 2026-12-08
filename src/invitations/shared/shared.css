@@ -158,3 +158,242 @@ main[lang='hi'] h3 {
     transition: none;
   }
 }
+
+/* ---------- family lines on the card ---------- */
+
+.x-root {
+  font-size: 0.82em;
+  opacity: 0.9;
+}
+
+.x-tithi {
+  margin-block: 0 8px;
+  font-weight: 600;
+}
+
+/* ---------- Ganesha and the family section ---------- */
+
+.rp {
+  --x-deep: #46081a;
+  --x-ink: #fdeccb;
+  --x-accent: #ffd47a;
+}
+
+.fg {
+  --x-deep: #6d2748;
+  --x-ink: #fdeee9;
+  --x-accent: #ffd9b8;
+}
+
+.bp {
+  --x-deep: #4b3480;
+  --x-ink: #fff6ea;
+  --x-accent: #ffd866;
+}
+
+.gs {
+  --x-deep: #0e4a52;
+  --x-ink: #fff2d6;
+  --x-accent: #ffcf5c;
+}
+
+.x-blessing,
+.x-family {
+  position: relative;
+  overflow: hidden;
+  padding: 64px 24px;
+  color: var(--x-ink);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.x-blessing {
+  background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--x-deep), #ffb347 30%), var(--x-deep) 62%);
+}
+
+.x-family {
+  background: var(--x-deep);
+}
+
+.x-blessing > :not(canvas),
+.x-family > * {
+  position: relative;
+}
+
+.x-shrine {
+  width: min(270px, 76%);
+  margin: 0 auto 26px;
+  aspect-ratio: 1;
+}
+
+.x-halo {
+  position: absolute;
+  inset: 0;
+}
+
+.x-halo .x-ornament {
+  position: absolute;
+  top: 50%;
+  translate: -50% -50%;
+}
+
+.x-halo-rays {
+  width: 175%;
+  fill: var(--x-accent);
+  opacity: 0.13;
+}
+
+.x-halo-mandala {
+  width: 128%;
+  fill: none;
+  stroke: var(--x-accent);
+  stroke-width: 0.7;
+  opacity: 0.55;
+}
+
+.x-halo .x-spin {
+  transform-origin: 0 0;
+  animation: x-turn 60s linear infinite;
+}
+
+@keyframes x-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.x-ganesh {
+  position: absolute;
+  inset: 4%;
+  border: 3px solid var(--x-accent);
+  border-radius: 50%;
+  padding: 8%;
+  background: radial-gradient(circle, #fffdf6 55%, #ffe6ad);
+  box-shadow: 0 0 46px rgb(255 200 90 / 0.6);
+  cursor: pointer;
+}
+
+.x-ganesh img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.x-ganesh:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.x-blessing .x-om {
+  color: var(--x-accent);
+  font-size: 1.35rem;
+}
+
+.x-shloka {
+  margin-top: 12px;
+  font-size: 0.95rem;
+}
+
+.x-shloka span {
+  display: block;
+}
+
+.x-offer {
+  margin-top: 18px;
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+.x-family h2 {
+  margin-bottom: 18px;
+  color: var(--x-accent);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.35;
+}
+
+.x-family h3 {
+  margin-bottom: 8px;
+  color: var(--x-accent);
+  font-weight: 400;
+  font-size: 1.35rem;
+}
+
+.x-family ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.x-family a {
+  color: inherit;
+}
+
+.x-inviters {
+  font-size: 1.1rem;
+}
+
+.x-names {
+  margin-top: 34px;
+}
+
+.x-contacts a {
+  display: inline-block;
+  margin-top: 8px;
+  border: 1.5px solid var(--x-accent);
+  border-radius: 999px;
+  padding: 8px 20px;
+  text-decoration: none;
+}
+
+.x-family .x-tahuko {
+  margin-top: 40px;
+  border: 2px dashed var(--x-accent);
+  border-radius: 40px;
+  padding: 22px 18px;
+  background: rgb(255 255 255 / 0.07);
+}
+
+.x-tahuko p {
+  margin-bottom: 14px;
+  font-size: 1.25rem;
+}
+
+.x-family .x-tahuko ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.x-tahuko li {
+  border-radius: 999px;
+  padding: 5px 16px;
+  background: var(--x-accent);
+  color: var(--x-deep);
+  animation: x-hop 2.4s ease-in-out infinite;
+}
+
+@keyframes x-hop {
+  0%,
+  70%,
+  100% {
+    translate: 0 0;
+  }
+  80% {
+    translate: 0 -9px;
+  }
+}
+
+.x-note {
+  margin-top: 30px;
+  font-size: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .x-halo .x-spin,
+  .x-tahuko li {
+    animation: none;
+  }
+}

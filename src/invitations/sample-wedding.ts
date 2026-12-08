@@ -6,10 +6,16 @@ export const sampleWedding: WeddingInvitation = {
   bride: {
     name: 'Meera',
     family: 'Daughter of Smt. Kavita and Shri Rajesh Sharma',
+    grandparents: 'Smt. Shanta and Shri Mohanlal Sharma',
+    home: 'Jaipur',
+    mosal: 'Shri Dineshbhai Joshi, Ajmer',
   },
   groom: {
     name: 'Aarav',
     family: 'Son of Smt. Sunita and Shri Mahesh Mehta',
+    grandparents: 'Smt. Kamla and Shri Harilal Mehta',
+    home: 'Ahmedabad',
+    mosal: 'Shri Prakashbhai Shah, Surat',
   },
   weddingAt: '2027-02-12T19:30:00+05:30',
   city: 'Udaipur',
@@ -89,4 +95,14 @@ export const sampleWedding: WeddingInvitation = {
     mapsQuery: 'Udaipur, Rajasthan',
   },
   rsvpBy: '2027-01-25T00:00:00+05:30',
+  card: {
+    deity: 'Shri Ambe Mataji',
+    tithi: 'Vikram Samvat 2083, Maha Sud Chhath',
+    inviters: ['Shri Rajesh Sharma', 'Smt. Kavita Sharma', 'Shri Mahesh Mehta', 'Smt. Sunita Mehta'],
+    welcomers: ['Rohan Sharma', 'Neha Sharma', 'Kunal Mehta', 'Pooja Mehta'],
+    children: ['Vivaan', 'Anaya'],
+    contacts: ['Rajesh Sharma - 00000 00000', 'Mahesh Mehta - 00000 00000'],
+    memory: ['Late Shri Mohanlal Sharma'],
+    noGifts: true,
+  },
 };

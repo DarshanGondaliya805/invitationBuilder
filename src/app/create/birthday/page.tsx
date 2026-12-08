@@ -6,7 +6,7 @@ export const metadata = { title: 'Make a birthday invitation' };
 
 export default function CreateBirthdayPage() {
   return (
-    <Shell title="Make a birthday invitation">
+    <Shell title="Make a birthday invitation" home>
       <p>Fill in your details and see your invitation before you create the link.</p>
       <KindTabs current="/create/birthday" />
       <BirthdayForm />

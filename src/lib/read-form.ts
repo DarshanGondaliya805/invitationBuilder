@@ -11,6 +11,7 @@ import {
   kindOf,
   type BabyShowerInvitation,
   type BirthdayInvitation,
+  type FamilyCard,
   type Invitation,
   type Photo,
   type StoryChapter,
@@ -103,6 +104,40 @@ const readBlessing = (form: FormData, language: Language) => {
   return (Object.values(blessings).includes(typed) ? blessings[language] : typed) || undefined;
 };
 
+/** One name or number on each line. */
+const lines = (form: FormData, name: string) => {
+  const kept = text(form, name, 800)
+    .split('\n')
+    .map((line) => line.trim().slice(0, 70))
+    .filter(Boolean)
+    .slice(0, 12);
+  return kept.length ? kept : undefined;
+};
+
+const readCard = (form: FormData): FamilyCard | undefined => {
+  const card: FamilyCard = {
+    deity: text(form, 'card.deity', 60) || undefined,
+    tithi: text(form, 'card.tithi', 120) || undefined,
+    inviters: lines(form, 'card.inviters'),
+    welcomers: lines(form, 'card.welcomers'),
+    children: lines(form, 'card.children'),
+    tahuko: text(form, 'card.tahuko', 120) || undefined,
+    contacts: lines(form, 'card.contacts'),
+    memory: lines(form, 'card.memory'),
+    noGifts: form.get('card.noGifts') ? true : undefined,
+  };
+  return Object.values(card).some(Boolean) ? card : undefined;
+};
+
+/** The bride's or groom's own family lines. */
+const readPerson = (form: FormData, who: 'bride' | 'groom', label: string) => ({
+  name: required(form, `${who}Name`, label, 24),
+  family: text(form, `${who}Family`, 120),
+  grandparents: text(form, `${who}Grandparents`, 120) || undefined,
+  home: text(form, `${who}Home`, 100) || undefined,
+  mosal: text(form, `${who}Mosal`, 120) || undefined,
+});
+
 /** The story and gallery, saving any new uploads. */
 const readPictures = async (id: string, form: FormData, builtIn: string[], previous?: Invitation) => {
   // Photos already saved can be kept, but only ones that belong to this invitation.
@@ -162,6 +197,7 @@ const readBirthday = async (id: string, form: FormData, previous?: Invitation): 
       previous && isBirthday(previous) ? copy[findLanguage(previous.language)].party.family(previous.child) : undefined,
     ),
     rsvpBy: replyDate(form, startsAt),
+    card: readCard(form),
     ...(await readPictures(id, form, birthdayPaintings, previous)),
   };
 };
@@ -194,6 +230,7 @@ const readShower = async (id: string, form: FormData, previous?: Invitation): Pr
     ...place,
     hosts: readHosts(form, familyFor(language, mother, father), before),
     rsvpBy: replyDate(form, startsAt),
+    card: readCard(form),
     ...(await readPictures(id, form, showerPaintings, previous)),
   };
 };
@@ -202,8 +239,8 @@ const readWedding = async (id: string, form: FormData, previous?: Invitation): P
   const language = findLanguage(form.get('language'));
   const design = findDesign(form.get('design')).id;
   const occasion = form.get('occasion') === 'engagement' ? 'engagement' : 'wedding';
-  const bride = { name: required(form, 'brideName', "the bride's name", 24), family: text(form, 'brideFamily', 120) };
-  const groom = { name: required(form, 'groomName', "the groom's name", 24), family: text(form, 'groomFamily', 120) };
+  const bride = readPerson(form, 'bride', "the bride's name");
+  const groom = readPerson(form, 'groom', "the groom's name");
 
   const events: WeddingEvent[] = ceremonies
     // An engagement invitation does not list the wedding.
@@ -225,6 +262,7 @@ const readWedding = async (id: string, form: FormData, previous?: Invitation): P
     occasion,
     language,
     blessing: readBlessing(form, language),
+    from: form.get('from') === 'groom' ? 'groom' : 'bride',
     bride,
     groom,
     weddingAt: main.startsAt,
@@ -238,6 +276,7 @@ const readWedding = async (id: string, form: FormData, previous?: Invitation): P
     ),
     events,
     rsvpBy: replyDate(form, main.startsAt),
+    card: readCard(form),
     ...(await readPictures(id, form, paintings, previous)),
   };
 };
