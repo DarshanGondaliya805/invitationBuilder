@@ -9,6 +9,7 @@ import { Divider } from '@/invitations/shared/Divider';
 import { art as palace } from '@/invitations/royal-palace/art';
 import type { Person, WeddingInvitation } from '@/invitations/types';
 import { printImage } from '@/lib/print-image';
+import { ClassicSheet } from './ClassicSheet';
 import { FamilyPage } from './FamilyPage';
 import { LinkPage } from './LinkPage';
 import { PhotoPage } from './PhotoPage';
@@ -50,6 +51,10 @@ export const Kankotri = async ({ data, link, pin }: KankotriProps) => {
     printImage(paintings.page, 1024),
     printImage('/art/shared/ganesh.webp', 520, { seeThrough: true }),
     printImage((design === 'floral-garden' ? garden.couple : palace.couple).src, 460, paper),
+  ]);
+  const [emblem, horse] = await Promise.all([
+    printImage(`/art/${design}/ceremony-${occasion}.webp`, 220, { seeThrough: true }),
+    printImage(`/art/${design}/ceremony-jaan.webp`, 260, { seeThrough: true }),
   ]);
   const events = await Promise.all(
     data.events.map(async (event) => ({
@@ -154,6 +159,7 @@ export const Kankotri = async ({ data, link, pin }: KankotriProps) => {
 
       <FamilyPage data={data} painting={page} />
       <PhotoPage photos={data.photos} title={t.pdf.photos} />
+      <ClassicSheet data={data} events={data.events} ganesh={ganesh} emblem={emblem} horse={horse} />
       <LinkPage data={data} link={link} pin={pin} sky={cover} painted />
     </main>
   );

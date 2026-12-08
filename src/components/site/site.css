@@ -103,8 +103,8 @@ html:has(.st) {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: var(--night);
-  color: var(--ivory);
+  background: #fcfbf9;
+  color: #3b0d53;
 }
 
 .st-top .st-wrap {
@@ -114,12 +114,10 @@ html:has(.st) {
   min-height: 60px;
 }
 
+/* The logo is deep purple, so the bars that carry it are paper white. */
 .st .st-brand {
-  color: var(--marigold);
-  font-family: var(--head);
-  font-weight: 700;
-  font-size: 1.6rem;
-  text-decoration: none;
+  display: block;
+  line-height: 0;
 }
 
 .st-top nav {
@@ -640,8 +638,8 @@ html:has(.st) {
 }
 
 .st-foot {
-  background: var(--night);
-  color: var(--ivory);
+  background: #fcfbf9;
+  color: #3b0d53;
   padding: 30px 0;
 }
 

@@ -16,7 +16,7 @@ export const Shell = ({ title, language, home, children }: ShellProps) => (
   <main className="fm" lang={language}>
     {home && (
       <Link className="fm-home" href="/">
-        {BRAND}
+        <img src="/site/logo-wordmark.png" alt={BRAND} width={151} height={60} />
       </Link>
     )}
     <div className="fm-card">

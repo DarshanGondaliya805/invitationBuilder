@@ -59,7 +59,7 @@ export default function HomePage() {
       <header className="st-top">
         <div className="st-wrap">
           <Link className="st-brand" href="/">
-            {BRAND}
+            <img src="/site/logo-wordmark.png" alt={BRAND} width={116} height={46} />
           </Link>
           <nav>
             <a href="#designs">Designs</a>
@@ -181,7 +181,9 @@ export default function HomePage() {
 
       <footer className="st-foot">
         <div className="st-wrap">
-          <p className="st-brand">{BRAND}</p>
+          <p className="st-brand">
+            <img src="/site/logo.png" alt={`${BRAND}: Create, Celebrate, Share`} width={220} height={123} />
+          </p>
           <nav>
             <Link href="/create">Wedding or engagement</Link>
             <Link href="/create/birthday">Birthday</Link>

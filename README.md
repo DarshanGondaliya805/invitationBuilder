@@ -108,6 +108,8 @@ Wedding and engagement PDFs are laid out by `src/app/my/[token]/print/Kankotri.t
 - The painted card is the first screen behind the doors. The old first screens and card scenes
   (`royal-palace/scenes/Hero.tsx` and `Invitation.tsx`, `floral-garden/Hero.tsx` and `Card.tsx`)
   are no longer used.
+- The page before the link page is the whole card on one red-and-cream sheet
+  (`ClassicSheet.tsx`), for families who print a single page.
 - Gujarati big words use the Shrikhand font. Check joined letters (લગ્ન) before changing it.
 - Everything in the form's "Kankotri details" is optional and only filled lines are printed.
 - Clearing the blessing line removes Ganesha and the shloka, for families who do not use them.

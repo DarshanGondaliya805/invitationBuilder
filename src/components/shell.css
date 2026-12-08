@@ -420,9 +420,10 @@ body:has(.fm-bar) .gs-hint {
 
 .fm-home {
   display: block;
-  margin-bottom: 14px;
-  color: #ffe6a8;
-  font-size: 1.5rem;
-  text-align: center;
-  text-decoration: none;
+  width: fit-content;
+  margin: 0 auto 14px;
+  border-radius: 999px;
+  padding: 8px 26px;
+  background: #fcfbf9;
+  line-height: 0;
 }
