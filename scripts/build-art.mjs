@@ -191,5 +191,11 @@ await report();
 // ---------- Kankotri pages ----------
 
 await design('kankotri');
-for (const name of ['royal-cover', 'royal-page', 'floral-cover', 'floral-page']) await save(open(name), name, { quality: 84 });
+for (const name of ['royal-cover', 'royal-page', 'floral-cover', 'floral-page', 'bandhani-cover', 'bandhani-page', 'kutch-cover', 'kutch-page', 'pichwai-cover', 'pichwai-page']) await save(open(name), name, { quality: 84 });
+await report();
+
+// ---------- Occasion cards (birthday, anniversary, opening ...) ----------
+
+await design('cards');
+for (const name of ['milestone', 'golden', 'silver', 'ribbon', 'deco', 'griha', 'satsang', 'party']) await save(open(name), name, { width: 1024, quality: 84 });
 await report();

@@ -80,14 +80,14 @@ export const InvitationForm = ({ token, data, design: picked }: InvitationFormPr
         </label>
         <Field label="Bride's name" name="brideName" value={data?.bride.name} required maxLength={24} />
         <Field label="Bride's parents" name="brideFamily" value={data?.bride.family} maxLength={120} placeholder="Daughter of Smt. Kavita and Shri Rajesh Sharma" />
-        <Field label="Bride's grandparents (optional)" name="brideGrandparents" value={data?.bride.grandparents} maxLength={120} />
-        <Field label="Bride's village or home address (optional)" name="brideHome" value={data?.bride.home} maxLength={100} />
-        <Field label="Bride's mosal, the mother's family (optional)" name="brideMosal" value={data?.bride.mosal} maxLength={120} />
+        {occasion === 'wedding' && <Field label="Bride's grandparents (optional)" name="brideGrandparents" value={data?.bride.grandparents} maxLength={120} />}
+        {occasion === 'wedding' && <Field label="Bride's village or home address (optional)" name="brideHome" value={data?.bride.home} maxLength={100} />}
+        {occasion === 'wedding' && <Field label="Bride's mosal, the mother's family (optional)" name="brideMosal" value={data?.bride.mosal} maxLength={120} />}
         <Field label="Groom's name" name="groomName" value={data?.groom.name} required maxLength={24} />
         <Field label="Groom's parents" name="groomFamily" value={data?.groom.family} maxLength={120} placeholder="Son of Smt. Sunita and Shri Mahesh Mehta" />
-        <Field label="Groom's grandparents (optional)" name="groomGrandparents" value={data?.groom.grandparents} maxLength={120} />
-        <Field label="Groom's village or home address (optional)" name="groomHome" value={data?.groom.home} maxLength={100} />
-        <Field label="Groom's mosal, the mother's family (optional)" name="groomMosal" value={data?.groom.mosal} maxLength={120} />
+        {occasion === 'wedding' && <Field label="Groom's grandparents (optional)" name="groomGrandparents" value={data?.groom.grandparents} maxLength={120} />}
+        {occasion === 'wedding' && <Field label="Groom's village or home address (optional)" name="groomHome" value={data?.groom.home} maxLength={100} />}
+        {occasion === 'wedding' && <Field label="Groom's mosal, the mother's family (optional)" name="groomMosal" value={data?.groom.mosal} maxLength={120} />}
         <Field label="Blessing line at the top (you may clear it)" name="blessing" value={data ? (data.blessing ?? '') : '॥ श्री गणेशाय नमः ॥'} maxLength={80} />
         <Field label="Who is inviting" name="hosts" value={data?.hosts} maxLength={80} placeholder="The Sharma and Mehta families" />
       </section>

@@ -3,6 +3,7 @@ import { sendReply } from '@/app/actions';
 import { Shell } from '@/components/Shell';
 import { copy, findLanguage } from '@/invitations/copy';
 import { InvitationView } from '@/invitations/InvitationView';
+import { isOccasionCard } from '@/invitations/types';
 import { applyPlan, planOf } from '@/lib/plans';
 import { findBySlug, isExpired, isGuestPass } from '@/lib/store';
 import { PinForm } from './PinForm';
@@ -14,7 +15,8 @@ export default async function GuestPage({ params }: { params: Promise<{ slug: st
   const { slug } = await params;
   const invitation = findBySlug(slug);
 
-  if (!invitation || isExpired(invitation)) {
+  // The small PDF cards have no link to open.
+  if (!invitation || isExpired(invitation) || isOccasionCard(invitation.data)) {
     return (
       <Shell title="This invitation has closed">
         <p>The link has expired or the address is not complete. Please ask the family who sent it.</p>

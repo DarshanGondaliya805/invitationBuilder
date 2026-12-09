@@ -1,6 +1,6 @@
 import 'server-only';
 import { createHmac, timingSafeEqual } from 'node:crypto';
-import { planOf, type PlanId } from './plans';
+import { priceOf, type PlanId } from './plans';
 import { addOrder, findById, findOrder, markPaid, publish, type StoredInvitation } from './store';
 
 const keys = () => {
@@ -20,7 +20,7 @@ export const paymentMode = () => {
 
 export const createOrder = async (invitation: StoredInvitation, planId: PlanId) => {
   const { key, secret } = keys()!;
-  const amount = planOf(planId).price * 100; // paise
+  const amount = priceOf(planId) * 100; // paise
   const response = await fetch('https://api.razorpay.com/v1/orders', {
     method: 'POST',
     headers: {

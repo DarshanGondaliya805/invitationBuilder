@@ -1,6 +1,6 @@
 import { headers } from 'next/headers';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { PlanPicker } from '@/components/PlanPicker';
 import { Shell } from '@/components/Shell';
 import { Remember } from '@/components/site/Resume';
@@ -9,9 +9,10 @@ import { longDate } from '@/invitations/format';
 import { hostsFirst } from '@/invitations/kankotri';
 import { occasionOf } from '@/invitations/occasion';
 import { isBabyShower, isBirthday, type WeddingInvitation } from '@/invitations/types';
+import { isOccasionCard } from '@/invitations/types';
 import { LINK_DAYS } from '@/lib/expiry';
 import { paymentMode } from '@/lib/payments';
-import { includesFor, leftOut, planOf, plans, suggestedPlan } from '@/lib/plans';
+import { includesFor, isPdfOnly, leftOut, planOf, plans, suggestedPlan } from '@/lib/plans';
 import { findByToken, isExpired, replies } from '@/lib/store';
 
 export const metadata = { title: 'Your invitation', robots: { index: false }, referrer: 'strict-origin' as const };
@@ -19,6 +20,8 @@ export const metadata = { title: 'Your invitation', robots: { index: false }, re
 export default async function MyInvitationPage({ params }: { params: Promise<{ token: string }> }) {
   const invitation = findByToken((await params).token);
   if (!invitation || isExpired(invitation)) notFound();
+  if (isOccasionCard(invitation.data)) redirect(`/cards/${invitation.token}`);
+  if (isPdfOnly(invitation.data)) redirect(`/pdf/${invitation.token}`);
 
   const { token, slug, pin, data, expiresAt } = invitation;
   // This page is in English; the message for guests is in the invitation's language.

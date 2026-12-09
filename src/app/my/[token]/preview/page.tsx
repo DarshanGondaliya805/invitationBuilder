@@ -1,8 +1,9 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import '@/components/shell.css';
 import { InvitationView } from '@/invitations/InvitationView';
-import { applyPlan, findPlan, planOf } from '@/lib/plans';
+import { applyPlan, findPlan, isPdfOnly, planOf } from '@/lib/plans';
+import { isOccasionCard } from '@/invitations/types';
 import { findByToken, isExpired } from '@/lib/store';
 
 export const metadata = { title: 'Preview of your invitation', robots: { index: false } };
@@ -15,6 +16,8 @@ type PreviewProps = {
 export default async function PreviewPage({ params, searchParams }: PreviewProps) {
   const invitation = findByToken((await params).token);
   if (!invitation || isExpired(invitation)) notFound();
+  if (isOccasionCard(invitation.data)) redirect(`/cards/${invitation.token}`);
+  if (isPdfOnly(invitation.data)) redirect(`/pdf/${invitation.token}`);
 
   // Before payment any plan can be tried. After it, only the paid one is shown.
   const chosen = invitation.slug ? undefined : findPlan((await searchParams).plan);

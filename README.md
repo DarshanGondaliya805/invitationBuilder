@@ -116,3 +116,26 @@ Wedding and engagement PDFs are laid out by `src/app/my/[token]/print/Kankotri.t
 - Before printing, a page with too many lines is shrunk to fit (`fitPages` in `src/lib/pdf.ts`).
 - All twelve ceremonies have their own picture in each wedding design (`ceremonies.png` and
   `ceremonies-2.png` in `art-source/`).
+
+## Second service: PDF only (₹79)
+
+A separate, simpler product for customers who only want the PDF. No link, no PIN, nothing hosted.
+
+- Pages: `/pdf` (front page), `/pdf/create` (form), `/pdf/[token]` (preview with mark, pay, download), `/pdf/[token]/edit`.
+- The saved card has `data.pdf` (`template`, `ink`, `pages`). `isPdfOnly()` in `src/lib/plans.ts` tells it apart;
+  the price lives in `PDF_PLAN` there and `startPayment` forces it, so the page cannot change the price.
+- Five painted templates (`templates` in `src/invitations/kankotri.ts`): royal, floral, bandhani, kutch, pichwai.
+  Paintings are in `art-source/kankotri/`; run `npm run art` after changing them. Text boxes per painting are in `kankotri.css`.
+- Before payment `/my/[token]/print?preview=1` shows every page with a mark; the download route needs a paid card.
+  The last page's QR code opens the venue map instead of an invitation link.
+- Typing help: `src/lib/suggest.ts` (tap-to-use ideas) and `src/lib/translit.ts` (free English to Gujarati/Hindi,
+  offline, in the browser). It has a word list of names, surnames and places plus a letter-by-letter fallback.
+  Always tell customers to check the spelling. Add more words to `common` in `translit.ts`.
+
+### Photo edition (₹99)
+
+`/pdf/create?edition=photo` is the PDF with the couple's own photos. The form adds a couple photo, a bride photo and a groom photo, a shape (arch, round, rounded square) and a Ganesha on/off tick. Photos are saved like gallery photos and printed on their own painted page (`kt-portrait` in `kankotri.css`). The price comes from `PHOTO_PLAN` in `src/lib/plans.ts` and is set on the server by `pdfPlanOf`.
+
+### Occasion cards (₹29)
+
+`/cards` is the storefront for small one or two page PDF cards: birthday, anniversary, shop opening, griha pravesh, baby, puja and party. The categories, the 13 designs, their words in English, Gujarati and Hindi, and their colours are all in `src/invitations/cards.ts`. The price is `CARD_PLAN` in `src/lib/plans.ts`. The card is drawn by `src/app/my/[token]/print/CardPages.tsx` and `cards.css`. The pictures on the storefront are screenshots of `/cards/sample/<design>`; run the same page through the print fit script when a design changes. The eight new paintings live in `art-source/cards` and are built by `npm run art`.

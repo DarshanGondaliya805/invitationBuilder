@@ -14,6 +14,27 @@
   --kt-ink: #2f4034;
 }
 
+.pr.kt-bandhani {
+  --kt-deep: #7d1220;
+  --kt-gold: #a9761f;
+  --kt-paper: #f6ebd3;
+  --kt-ink: #3d1510;
+}
+
+.pr.kt-kutch {
+  --kt-deep: #0f5560;
+  --kt-gold: #a8480f;
+  --kt-paper: #f7ecd7;
+  --kt-ink: #1f3a40;
+}
+
+.pr.kt-pichwai {
+  --kt-deep: #1b2a5e;
+  --kt-gold: #9a6a1c;
+  --kt-paper: #f4e8d0;
+  --kt-ink: #1d2442;
+}
+
 .pr[lang='gu'] {
   --kt-display: var(--font-gu-display), serif;
 }
@@ -57,6 +78,31 @@
 
 .pr.kt-floral .pr-page.kt-painted.kt-page > .kt-fit {
   inset: 19mm 16mm 48mm;
+}
+
+/* The clear paper inside each new painting, measured from the paintings themselves. */
+.pr.kt-bandhani .pr-page.kt-cover > .kt-fit {
+  inset: 33mm 26mm 51mm;
+}
+
+.pr.kt-bandhani .pr-page.kt-painted.kt-page > .kt-fit {
+  inset: 31mm 16mm 40mm;
+}
+
+.pr.kt-kutch .pr-page.kt-cover > .kt-fit {
+  inset: 40mm 34mm 31mm;
+}
+
+.pr.kt-kutch .pr-page.kt-painted.kt-page > .kt-fit {
+  inset: 25mm 16mm 33mm;
+}
+
+.pr.kt-pichwai .pr-page.kt-cover > .kt-fit {
+  inset: 47mm 34mm 42mm;
+}
+
+.pr.kt-pichwai .pr-page.kt-painted.kt-page > .kt-fit {
+  inset: 27mm 16mm 31mm;
 }
 
 .kt-flow {
@@ -679,4 +725,103 @@
 
 .pr .ks-foot .ks-note {
   color: var(--kt-deep);
+}
+
+/* A family page with few lines is set larger. */
+.kt-roomy {
+  zoom: 1.3;
+}
+
+.pr .kt-cover .kt-flow > p.kt-extra {
+  margin-top: 1.5mm;
+  font-size: 9.5pt;
+}
+
+.kt-extra b {
+  color: var(--kt-deep);
+}
+
+/* ---------- photo edition: the couple's own pictures ---------- */
+
+.pr .kt-portrait {
+  display: grid;
+  gap: 5mm;
+  justify-items: center;
+  text-align: center;
+}
+
+.pr .kt-portrait img {
+  display: block;
+  object-fit: cover;
+  border: 1.2mm solid #fbf0da;
+  outline: 0.5mm solid var(--kt-deep);
+  box-shadow: 0 2mm 5mm rgb(61 40 20 / 0.3);
+}
+
+.pr .kt-couple {
+  width: auto;
+  max-width: 100%;
+  max-height: 100mm;
+  aspect-ratio: 9 / 11;
+}
+
+.pr .kt-pair {
+  display: flex;
+  justify-content: center;
+  gap: 6mm;
+  width: 100%;
+}
+
+.pr .kt-pair figure {
+  display: grid;
+  justify-items: center;
+  gap: 2mm;
+  flex: 1;
+  max-width: 60mm;
+  margin: 0;
+}
+
+.pr .kt-pair img {
+  width: 100%;
+  aspect-ratio: 600 / 760;
+}
+
+.pr .kt-pair figcaption {
+  color: var(--kt-deep);
+  font-weight: 700;
+}
+
+.pr .kt-portrait-names {
+  margin: 0;
+  color: var(--kt-deep);
+  font-weight: 700;
+  font-size: 1.5em;
+  line-height: 1.3;
+}
+
+.pr .kt-portrait-names small {
+  font-size: 0.6em;
+}
+
+/* The frame the photos are cut to. */
+.kt-shape-arch .kt-couple,
+.kt-shape-arch .kt-pair img {
+  border-radius: 100mm 100mm 2mm 2mm;
+}
+
+.kt-shape-round .kt-pair img {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-position: center 30%;
+}
+
+.kt-shape-round .kt-couple {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  max-height: 80mm;
+}
+
+.kt-shape-soft .kt-couple,
+.kt-shape-soft .kt-pair img {
+  border-radius: 5mm;
 }

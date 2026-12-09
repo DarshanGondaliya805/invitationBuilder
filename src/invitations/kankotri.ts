@@ -3,7 +3,7 @@ import { copy, type Language } from './copy';
 import { findDesign } from './designs';
 import { dateParts } from './format';
 import { occasionOf } from './occasion';
-import type { WeddingInvitation } from './types';
+import type { KankotriTheme, WeddingInvitation } from './types';
 
 /**
  * A kankotri names the inviting family's own child first. The designs call the first person
@@ -12,8 +12,32 @@ import type { WeddingInvitation } from './types';
 export const hostsFirst = (data: WeddingInvitation): WeddingInvitation =>
   data.from === 'groom' ? { ...data, bride: data.groom, groom: data.bride } : data;
 
-export const kankotriArt = (design: string | undefined) => {
-  const theme = findDesign(design).id === 'floral-garden' ? 'floral' : 'royal';
+/** The five painted cards a PDF can use. */
+export const templates: { id: KankotriTheme; name: string; hint: string; design: 'royal-palace' | 'floral-garden' }[] = [
+  { id: 'royal', name: 'Royal Palace', hint: 'Maroon and gold, Rajasthani palace painting', design: 'royal-palace' },
+  { id: 'floral', name: 'Floral Garden', hint: 'Soft watercolour flowers in blush and sage', design: 'floral-garden' },
+  { id: 'bandhani', name: 'Bandhani Red', hint: 'Ruby bandhani cloth, marigold toran and kalash', design: 'royal-palace' },
+  { id: 'kutch', name: 'Kutch Embroidery', hint: 'Mirror-work peacocks in teal and magenta', design: 'floral-garden' },
+  { id: 'pichwai', name: 'Pichwai Lotus', hint: 'Midnight blue with golden lotus, Nathdwara style', design: 'royal-palace' },
+];
+
+export const findTemplate = (id: unknown) => templates.find((template) => template.id === id) ?? templates[0];
+
+/** Colours the big words can take. 'auto' keeps the template's own. */
+export const inks = [
+  { id: 'auto', name: 'Template colour', colour: '' },
+  { id: 'ruby', name: 'Ruby', colour: '#7d1220' },
+  { id: 'navy', name: 'Navy', colour: '#1b2a5e' },
+  { id: 'emerald', name: 'Emerald', colour: '#1f5d3a' },
+  { id: 'plum', name: 'Plum', colour: '#6b2a5c' },
+  { id: 'teal', name: 'Teal', colour: '#0f5560' },
+  { id: 'saffron', name: 'Saffron', colour: '#a8480f' },
+];
+
+export const findInk = (id: unknown) => inks.find((ink) => ink.id === id) ?? inks[0];
+
+export const kankotriArt = (design: string | undefined, template?: KankotriTheme) => {
+  const theme = template ?? (findDesign(design).id === 'floral-garden' ? 'floral' : 'royal');
   return { theme, cover: `/art/kankotri/${theme}-cover.webp`, page: `/art/kankotri/${theme}-page.webp` };
 };
 

@@ -4,8 +4,9 @@ import { refresh } from 'next/cache';
 import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { copy, findLanguage } from '@/invitations/copy';
+import { isOccasionCard } from '@/invitations/types';
 import { completeOrder, createOrder, isSignedByRazorpay, paymentMode } from '@/lib/payments';
-import { findPlan, planOf } from '@/lib/plans';
+import { findPlan, isPdfOnly, isPdfProduct, pdfPlanOf, planOf } from '@/lib/plans';
 import { FormProblem, dropUnusedPhotos, readInvitation } from '@/lib/read-form';
 import {
   checkPin,
@@ -46,8 +47,12 @@ export async function saveInvitation(token: string | null, form: FormData): Prom
     if (error instanceof FormProblem) return { problem: error.message };
     throw error;
   }
-  redirect(`/my/${next}/preview`);
+  // A card bought as a PDF only has its own pages.
+  const saved = await readBack(next);
+  redirect(isOccasionCard(saved) ? `/cards/${next}` : isPdfOnly(saved) ? `/pdf/${next}` : `/my/${next}/preview`);
 }
+
+const readBack = async (token: string) => findByToken(token)!.data;
 
 export type PaymentStart =
   | { checkout: { key: string; orderId: string; amount: number; description: string } }
@@ -61,7 +66,8 @@ export type PaymentStart =
  */
 export async function startPayment(token: string, planId: string): Promise<PaymentStart> {
   const invitation = findByToken(token);
-  const plan = findPlan(planId);
+  // A PDF-only card always costs the price of its edition, whatever the page says.
+  const plan = invitation && isPdfProduct(invitation.data) ? pdfPlanOf(invitation.data) : findPlan(planId);
   if (!invitation || isExpired(invitation) || !plan) return { problem: 'Please reload the page and try again.' };
   if (invitation.slug) {
     refresh();
@@ -78,7 +84,7 @@ export async function startPayment(token: string, planId: string): Promise<Payme
 
   try {
     const order = await createOrder(invitation, plan.id);
-    return { checkout: { ...order, description: `${planOf(plan.id).name} invitation` } };
+    return { checkout: { ...order, description: `${plan.name}` } };
   } catch (error) {
     console.error('Razorpay order failed', error);
     return { problem: 'The payment page did not open. You have not been charged. Please try again.' };

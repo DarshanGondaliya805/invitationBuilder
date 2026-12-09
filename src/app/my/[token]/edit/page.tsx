@@ -1,4 +1,6 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
+import { isOccasionCard } from '@/invitations/types';
+import { isPdfOnly } from '@/lib/plans';
 import { BabyShowerForm } from '@/components/BabyShowerForm';
 import { BirthdayForm } from '@/components/BirthdayForm';
 import { InvitationForm } from '@/components/InvitationForm';
@@ -11,6 +13,8 @@ export const metadata = { title: 'Change your invitation', robots: { index: fals
 export default async function EditPage({ params }: { params: Promise<{ token: string }> }) {
   const invitation = findByToken((await params).token);
   if (!invitation || isExpired(invitation)) notFound();
+  if (isOccasionCard(invitation.data)) redirect(`/cards/${invitation.token}/edit`);
+  if (isPdfOnly(invitation.data)) redirect(`/pdf/${invitation.token}/edit`);
 
   return (
     <Shell title="Change your invitation">

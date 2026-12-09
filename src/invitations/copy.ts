@@ -62,6 +62,7 @@ const en = {
   pdf: {
     map: 'Open in Google Maps',
     scan: 'Scan to open the animated invitation',
+    scanMap: 'Scan for directions to the venue',
     photos: 'Our moments',
   },
   couple: {
@@ -242,6 +243,7 @@ const gu: Copy = {
   pdf: {
     map: 'Google Maps માં ખોલો',
     scan: 'એનિમેટેડ આમંત્રણ જોવા સ્કેન કરો',
+    scanMap: 'સ્થળનો રસ્તો જોવા સ્કેન કરો',
     photos: 'અમારી યાદો',
   },
   couple: {
@@ -420,6 +422,7 @@ const hi: Copy = {
   pdf: {
     map: 'Google Maps में खोलें',
     scan: 'एनिमेटेड निमंत्रण देखने के लिए स्कैन करें',
+    scanMap: 'स्थान का रास्ता देखने के लिए स्कैन करें',
     photos: 'हमारी यादें',
   },
   couple: {

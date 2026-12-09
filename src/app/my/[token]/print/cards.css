@@ -1,0 +1,197 @@
+/* The small occasion cards. Colours and lettering come from the template. */
+.pr.cd {
+  --cd-display: var(--font-script), cursive;
+  --cd-body: var(--font-body), serif;
+  color: var(--cd-ink);
+  font-family: var(--cd-body);
+  font-size: 12.5pt;
+  line-height: 1.45;
+}
+
+/* Lettering by tone and language. */
+.pr.cd-script .cd-headline { font-size: 2.1em; }
+.pr.cd-serif { --cd-display: var(--font-garden), Georgia, serif; }
+.pr.cd-fun { --cd-display: var(--font-party), sans-serif; --cd-body: var(--font-party-body), sans-serif; }
+.pr.cd-festive { --cd-display: var(--font-festive), serif; --cd-body: var(--font-festive-body), sans-serif; }
+
+.pr.cd[lang='gu'] { --cd-body: var(--font-gu-body), sans-serif; }
+.pr.cd-script[lang='gu'], .pr.cd-festive[lang='gu'] { --cd-display: var(--font-gu-card), serif; }
+.pr.cd-serif[lang='gu'] { --cd-display: var(--font-gu-display), serif; }
+.pr.cd-fun[lang='gu'] { --cd-display: var(--font-gu-party), sans-serif; }
+
+.pr.cd[lang='hi'] { --cd-body: var(--font-festive-body), sans-serif; }
+.pr.cd-script[lang='hi'], .pr.cd-serif[lang='hi'] { --cd-display: var(--font-devanagari), serif; }
+.pr.cd-fun[lang='hi'] { --cd-display: var(--font-party), sans-serif; }
+.pr.cd-festive[lang='hi'] { --cd-display: var(--font-festive), serif; }
+
+.pr .cd-page > .kt-fit {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pr .cd-page .kt-flow {
+  width: 100%;
+  padding-inline: 4mm;
+}
+
+/* A busy painting gets a soft paper panel under the words. */
+.pr .cd-panel {
+  position: absolute;
+  z-index: 0;
+  border: 0.5mm solid var(--cd-accent);
+  border-radius: 7mm;
+  background: rgb(255 252 244 / 0.94);
+  box-shadow: 0 1.5mm 6mm rgb(60 30 20 / 0.25);
+}
+
+.pr .cd-invite {
+  font-size: 0.86em;
+  opacity: 0.85;
+}
+
+.pr .cd-headline {
+  margin-top: 1.5mm;
+  color: var(--cd-accent);
+  font-family: var(--cd-display);
+  font-size: 1.7em;
+  line-height: 1.25;
+}
+
+.pr .cd-divider {
+  width: 38mm;
+  margin: 2mm auto 3mm;
+  color: var(--cd-accent);
+}
+
+.pr .cd-title {
+  margin-bottom: 1.5mm;
+  color: var(--cd-deep);
+  font-family: var(--cd-display);
+  /* Long names get a smaller size so they stay on two lines at most. */
+  font-size: clamp(1.7em, calc(5.4em - var(--cd-length) * 0.1em), 3em);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.pr .cd-detail {
+  margin-bottom: 2mm;
+  color: var(--cd-accent);
+  font-size: 1.15em;
+  font-weight: 700;
+}
+
+.pr .cd-message {
+  margin: 0 auto 3mm;
+  max-width: 88%;
+  font-style: italic;
+}
+
+.pr .cd-when {
+  display: flex;
+  justify-content: center;
+  gap: 5mm;
+  margin: 3mm 0;
+  border-block: 0.4mm solid var(--cd-accent);
+  padding: 2.5mm 0;
+}
+
+.pr .cd-when > div {
+  display: grid;
+  gap: 0.5mm;
+}
+
+.pr .cd-when > div + div {
+  border-left: 0.4mm solid var(--cd-accent);
+  padding-left: 5mm;
+}
+
+.pr .cd small {
+  color: var(--cd-accent);
+  font-size: 0.74em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+.pr .cd-when b,
+.pr .cd-where b {
+  color: var(--cd-deep);
+  font-weight: 700;
+  font-size: 1.05em;
+}
+
+.pr .cd-where {
+  display: grid;
+  gap: 0.5mm;
+  margin-bottom: 3mm;
+}
+
+.pr .cd-special,
+.pr .cd-hosts,
+.pr .cd-contacts,
+.pr .cd-reply {
+  margin-top: 1.5mm;
+  font-size: 0.95em;
+}
+
+.pr .cd-hosts {
+  margin-top: 3mm;
+}
+
+.pr .cd-special b,
+.pr .cd-hosts b,
+.pr .cd-contacts b {
+  color: var(--cd-deep);
+}
+
+/* Second page */
+.pr .cd-sub {
+  margin-bottom: 2mm;
+  color: var(--cd-deep);
+  font-family: var(--cd-display);
+  font-size: 1.25em;
+}
+
+.pr .cd-schedule {
+  display: grid;
+  gap: 1.5mm;
+  margin: 0 auto 4mm;
+  max-width: 100%;
+  list-style: none;
+  text-align: left;
+}
+
+.pr .cd-schedule li {
+  display: flex;
+  gap: 3mm;
+  border-bottom: 0.3mm dotted var(--cd-accent);
+  padding-bottom: 1.2mm;
+}
+
+.pr .cd-schedule b {
+  flex: none;
+  min-width: 20mm;
+  color: var(--cd-deep);
+}
+
+.pr .cd-map {
+  display: grid;
+  justify-items: center;
+  gap: 1.5mm;
+  margin-block: 3mm;
+  font-size: 0.85em;
+}
+
+.pr .cd-code {
+  width: 30mm;
+  height: 30mm;
+}
+
+.pr .cd-code svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

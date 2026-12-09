@@ -39,6 +39,7 @@ export const LiveCard = () => {
       <Petals active={seen} className="st-petals" />
       <div className="st-wrap st-hero-grid">
         <div className="st-hero-words">
+          <p className="st-pill">Gujarati · Hindi · English</p>
           <h1>Your kankotri, alive on every phone</h1>
           <p>
             Fill one simple form. Get an animated invitation with its own link and PIN, and a printed-style PDF, in
@@ -79,6 +80,8 @@ export const LiveCard = () => {
         </div>
 
         <div className="st-stage" lang={language} aria-live="polite">
+          <img className="st-peek st-peek-left" src="/art/kankotri/pichwai-cover.webp" alt="" />
+          <img className="st-peek st-peek-right" src="/art/kankotri/bandhani-cover.webp" alt="" />
           <div className="st-card">
             <img className="st-card-toran" src="/art/royal-palace/toran.webp" alt="" />
             <img className="st-card-ganesh" src="/art/shared/ganesh.webp" alt="Ganesha" />

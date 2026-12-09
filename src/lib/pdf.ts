@@ -1,6 +1,7 @@
 import 'server-only';
 import { existsSync } from 'node:fs';
 import puppeteer from 'puppeteer-core';
+import { fitPages } from './fit';
 
 /** The PDF is printed by a Chrome or Edge already on the computer. Set BROWSER_PATH if it lives elsewhere. */
 const browsers = [
@@ -13,24 +14,6 @@ const browsers = [
   '/usr/bin/google-chrome',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
 ];
-
-/**
- * Runs inside the print page. A family that fills in everything gets smaller type instead of
- * cut-off lines, and spare room at the bottom of a page gets its painting.
- */
-const fitPages = () => {
-  for (const box of document.querySelectorAll<HTMLElement>('.kt-fit')) {
-    const words = box.querySelector<HTMLElement>('.kt-flow')!;
-    const height = () => words.getBoundingClientRect().height;
-    for (let zoom = 1; zoom > 0.5 && height() > box.clientHeight; zoom -= 0.02) words.style.zoom = String(zoom);
-
-    const painting = box.querySelector<HTMLElement>('.kt-fill');
-    if (!painting) continue;
-    const room = box.clientHeight - height() - 14;
-    if (room > 110) painting.style.height = `${Math.min(room, 310)}px`;
-    else painting.remove();
-  }
-};
 
 const print = async (url: string) => {
   const executablePath = browsers.find((path) => path && existsSync(path));

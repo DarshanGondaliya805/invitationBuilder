@@ -8,7 +8,7 @@ import { RoyalPalace } from './royal-palace/RoyalPalace';
 import { Speak } from './shared/lang';
 import type { SendReply } from './shared/useReply';
 import './shared/shared.css';
-import { isBabyShower, isBirthday, type Invitation, type WeddingInvitation } from './types';
+import { isBabyShower, isBirthday, isOccasionCard, type Invitation, type WeddingInvitation } from './types';
 
 export type DesignProps<Data = WeddingInvitation> = {
   data: Data;
@@ -28,6 +28,7 @@ export const InvitationView = (props: DesignProps<Invitation>) => (
 
 const Design = (props: DesignProps<Invitation>) => {
   const { data } = props;
+  if (isOccasionCard(data)) return null;
   if (isBirthday(data)) return <BalloonParty {...props} data={data} />;
   if (isBabyShower(data)) return <GodhBharai {...props} data={data} />;
 

@@ -1,0 +1,222 @@
+/* The occasion cards storefront. Colours come from site.css. */
+.cs-hero {
+  padding: 56px 0 72px;
+  background:
+    radial-gradient(ellipse 55% 70% at 80% 30%, rgb(245 166 35 / 0.3), transparent 70%),
+    linear-gradient(170deg, #1c0630, #43186a 75%, #5a2285);
+  color: var(--ivory);
+}
+
+.cs-hero-grid {
+  display: grid;
+  align-items: center;
+  gap: 40px;
+}
+
+@media (min-width: 860px) {
+  .cs-hero-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+.cs .cs-hero h1 {
+  margin-bottom: 16px;
+  background: linear-gradient(180deg, #fff1c4 10%, #f5a623 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-gu-card), var(--head);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 6vw, 3.4rem);
+  line-height: 1.2;
+}
+
+.cs-hero p {
+  max-width: 34rem;
+}
+
+.cs-hero .st-button.is-quiet {
+  border-color: rgb(255 227 161 / 0.7);
+  color: #ffe3a1;
+}
+
+.cs .st-pill {
+  display: inline-block;
+  margin: 0 0 16px;
+  border: 1px solid rgb(245 166 35 / 0.7);
+  border-radius: 999px;
+  padding: 4px 16px;
+  color: #ffd98a;
+  font-size: 0.95rem;
+}
+
+/* Three cards fanned out. */
+.cs-fan {
+  position: relative;
+  min-height: 360px;
+}
+
+.cs-fan img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(36%, 210px);
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.5);
+  transform-origin: 50% 110%;
+}
+
+.cs-fan img:nth-child(1) {
+  transform: translateX(-118%) rotate(-11deg);
+}
+
+.cs-fan img:nth-child(2) {
+  z-index: 2;
+  transform: translateX(-50%) translateY(-12px);
+}
+
+.cs-fan img:nth-child(3) {
+  transform: translateX(18%) rotate(11deg);
+}
+
+/* Occasion chips stay under the top bar while scrolling. */
+.cs-chips {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid #ecd9ae;
+  background: rgb(255 250 241 / 0.95);
+  backdrop-filter: blur(6px);
+}
+
+.cs-chips ul {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-block: 10px;
+}
+
+.cs-chips a {
+  display: block;
+  white-space: nowrap;
+  border: 1.5px solid var(--kumkum);
+  border-radius: 999px;
+  padding: 4px 16px;
+  text-decoration: none;
+}
+
+.cs-chips a:hover {
+  background: var(--kumkum);
+  color: #fff;
+}
+
+.cs-category {
+  padding: 64px 0 56px;
+  scroll-margin-top: 48px;
+}
+
+.cs-category.is-tint {
+  background: var(--lilac);
+}
+
+.cs .cs-category h2 {
+  font-size: clamp(1.9rem, 5vw, 2.7rem);
+}
+
+.cs-blurb {
+  margin: -14px 0 32px;
+  text-align: center;
+  opacity: 0.85;
+}
+
+.cs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+  justify-content: center;
+  gap: 36px 32px;
+}
+
+.cs-grid li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  text-align: center;
+}
+
+.cs-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 14px 30px rgb(43 23 64 / 0.28);
+  transition: transform 0.25s;
+}
+
+.cs-card:hover img {
+  transform: translateY(-6px);
+}
+
+.cs-grid h3 {
+  margin: 10px 0 0;
+  color: var(--kumkum);
+  font-size: 1.25rem;
+}
+
+.cs-grid p {
+  margin: 0;
+  font-size: 0.92rem;
+  opacity: 0.85;
+}
+
+.cs-grid .cs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 8px;
+  opacity: 1;
+}
+
+.cs-sample {
+  font-size: 0.92rem;
+}
+
+.cs-price {
+  padding: 64px 0;
+}
+
+.cs-price-card {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  max-width: 340px;
+  margin-inline: auto;
+  border: 2px solid var(--marigold);
+  border-radius: 22px;
+  padding: 28px 24px;
+  background: #fffaf0;
+  text-align: center;
+}
+
+.cs-price-card .st-rupees {
+  margin: 0;
+  color: var(--kumkum);
+  font-family: var(--head);
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.cs-price-card p {
+  margin: 0 0 12px;
+}
+
+.cs-more {
+  margin-top: 22px;
+  text-align: center;
+}
+
+.cs-hero .st-actions {
+  margin-top: 24px;
+}

@@ -1,0 +1,287 @@
+/* The PDF-only service page. Shares the website's colours from site.css. */
+.sp-hero {
+  padding: 56px 0 64px;
+  background: radial-gradient(ellipse at 80% 20%, #5a1124, transparent 60%), var(--night);
+  color: var(--ivory);
+}
+
+.sp-hero-grid {
+  display: grid;
+  align-items: center;
+  gap: 36px;
+}
+
+.sp-hero h1 {
+  margin-bottom: 16px;
+  font-size: clamp(2.2rem, 7vw, 3.8rem);
+}
+
+.sp-hero p {
+  max-width: 34rem;
+  margin-block: 0 18px;
+}
+
+.sp-hero .st-button.is-quiet {
+  color: var(--ivory);
+  border-color: rgb(255 246 228 / 0.6);
+}
+
+/* Three covers fanned out like cards in a hand. */
+.sp-fan {
+  position: relative;
+  min-height: 330px;
+}
+
+.sp-fan img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(34%, 200px);
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.5);
+  transform-origin: 50% 110%;
+}
+
+.sp-fan img:nth-child(1) {
+  transform: translateX(-115%) rotate(-12deg);
+}
+
+.sp-fan img:nth-child(2) {
+  z-index: 2;
+  transform: translateX(-50%) translateY(-14px);
+}
+
+.sp-fan img:nth-child(3) {
+  transform: translateX(25%) rotate(12deg);
+}
+
+@media (min-width: 820px) {
+  .sp-hero-grid {
+    grid-template-columns: 1.1fr 1fr;
+  }
+
+  .sp-fan {
+    min-height: 420px;
+  }
+}
+
+/* ---------- five cards ---------- */
+
+.sp-cards {
+  padding: 64px 0;
+}
+
+.sp-cards ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 26px 18px;
+}
+
+.sp-cards li {
+  text-align: center;
+}
+
+.sp-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 12px;
+  transition: transform 0.2s;
+}
+
+.sp-pair:hover {
+  transform: translateY(-4px);
+}
+
+.sp-pair img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgb(61 7 19 / 0.3);
+}
+
+.sp-cards h3 {
+  margin-bottom: 4px;
+  font-size: 1.35rem;
+}
+
+.sp-cards p {
+  margin: 0 0 10px;
+  font-size: 0.92rem;
+  opacity: 0.85;
+}
+
+/* ---------- typing help ---------- */
+
+.sp-type {
+  padding: 64px 0;
+  background: #f6e7c8;
+}
+
+.sp-type h2 {
+  text-align: left;
+}
+
+.sp-type-grid {
+  display: grid;
+  gap: 36px;
+}
+
+@media (min-width: 820px) {
+  .sp-type-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.sp-demo li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  border-bottom: 1.5px dashed #c3913a;
+  padding: 12px 0;
+}
+
+.sp-demo b {
+  color: var(--kumkum);
+  font-family: var(--head);
+  font-size: 1.4rem;
+}
+
+.sp-list li {
+  position: relative;
+  padding: 3px 0 3px 22px;
+}
+
+.sp-list li::before {
+  content: '';
+  position: absolute;
+  top: 0.9em;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--marigold);
+}
+
+/* ---------- price ---------- */
+
+.sp-price {
+  padding: 64px 0;
+}
+
+.sp-price-card {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  max-width: 340px;
+  margin-inline: auto;
+  border: 2px solid var(--marigold);
+  border-radius: 22px;
+  padding: 28px 24px;
+  background: #fffaf0;
+  text-align: center;
+}
+
+.sp-price-card .st-rupees {
+  margin: 0;
+  color: var(--kumkum);
+  font-family: var(--head);
+  font-size: 4rem;
+  line-height: 1;
+}
+
+.sp-price-card p {
+  margin: 0 0 12px;
+}
+
+.sp-more {
+  margin-top: 22px;
+  text-align: center;
+}
+
+/* ---------- photo edition ---------- */
+
+.sp-photo {
+  padding: 72px 0;
+  background: var(--lilac);
+}
+
+.sp-photo-grid {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .sp-photo-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+
+.sp-photo-art > div {
+  position: relative;
+  width: min(300px, 80%);
+  margin-inline: auto;
+}
+
+.sp-photo-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 20px 40px rgb(43 23 64 / 0.3);
+}
+
+.sp-photo-art i {
+  position: absolute;
+  top: 25%;
+  display: grid;
+  place-items: end center;
+  width: 36%;
+  height: 34%;
+  border: 3px solid #fbf0da;
+  border-radius: 90px 90px 6px 6px;
+  outline: 1.5px solid var(--kumkum);
+  padding-bottom: 8px;
+  background: linear-gradient(170deg, #e8dcc3, #bfa57a);
+  color: var(--kumkum);
+  font-size: 0.8rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.sp-photo-art .is-bride {
+  left: 12%;
+}
+
+.sp-photo-art .is-groom {
+  right: 12%;
+}
+
+.sp-photo-art b {
+  position: absolute;
+  inset: auto 0 22%;
+  color: var(--kumkum);
+  font-family: var(--head);
+  text-align: center;
+}
+
+.sp-price-cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.sp-price-card {
+  flex: 1 1 260px;
+}
+
+.sp-price-card.is-photo {
+  border-color: var(--kumkum);
+  background: #fff;
+}

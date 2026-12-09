@@ -4,6 +4,8 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { blessings, copy, findLanguage, type Language } from '@/invitations/copy';
 import { findDesign } from '@/invitations/designs';
+import { findCategory, findTemplate as findCardTemplate } from '@/invitations/cards';
+import { findInk, findTemplate } from '@/invitations/kankotri';
 import {
   isBabyShower,
   isBirthday,
@@ -12,7 +14,9 @@ import {
   type BabyShowerInvitation,
   type BirthdayInvitation,
   type FamilyCard,
+  type OccasionCard,
   type Invitation,
+  type PdfOptions,
   type Photo,
   type StoryChapter,
   type WeddingEvent,
@@ -235,9 +239,41 @@ const readShower = async (id: string, form: FormData, previous?: Invitation): Pr
   };
 };
 
+/** The extra choices of a PDF-only card: template, colour, pages and, for the photo edition, the photos. */
+const readPdf = async (id: string, form: FormData, previous?: Invitation): Promise<PdfOptions | undefined> => {
+  if (form.get('product') !== 'pdf') return undefined;
+  const base: PdfOptions = {
+    template: findTemplate(form.get('template')).id,
+    ink: findInk(form.get('ink')).id,
+    pages: {
+      family: Boolean(form.get('pages.family')),
+      programme: Boolean(form.get('pages.programme')),
+      photos: Boolean(form.get('pages.photos')),
+    },
+  };
+  if (form.get('edition') !== 'photo') return base;
+
+  const before = previous && isWedding(previous) ? previous.pdf?.photos : undefined;
+  const photos: NonNullable<PdfOptions['photos']> = {};
+  for (const who of ['couple', 'bride', 'groom'] as const) {
+    const file = upload(form, `photo.${who}`);
+    if (file) photos[who] = await savePhoto(id, file);
+    else if (form.get(`keep.${who}`) && before?.[who]) photos[who] = before[who];
+  }
+  const shape = String(form.get('shape'));
+  return {
+    ...base,
+    edition: 'photo',
+    photos,
+    shape: shape === 'round' || shape === 'soft' ? shape : 'arch',
+    ganesh: Boolean(form.get('ganesh')),
+  };
+};
+
 const readWedding = async (id: string, form: FormData, previous?: Invitation): Promise<WeddingInvitation> => {
   const language = findLanguage(form.get('language'));
-  const design = findDesign(form.get('design')).id;
+  const pdf = await readPdf(id, form, previous);
+  const design = pdf ? findTemplate(pdf.template).design : findDesign(form.get('design')).id;
   const occasion = form.get('occasion') === 'engagement' ? 'engagement' : 'wedding';
   const bride = readPerson(form, 'bride', "the bride's name");
   const groom = readPerson(form, 'groom', "the groom's name");
@@ -245,6 +281,8 @@ const readWedding = async (id: string, form: FormData, previous?: Invitation): P
   const events: WeddingEvent[] = ceremonies
     // An engagement invitation does not list the wedding.
     .filter(({ kind }) => kind === occasion || (form.get(`${kind}.on`) && !(occasion === 'engagement' && kind === 'wedding')))
+    // A PDF engagement card lists only the engagement and a dinner.
+    .filter(({ kind }) => !(pdf && occasion === 'engagement') || kind === 'engagement' || kind === 'dinner')
     .map(({ kind, name }) => ({
       kind,
       name,
@@ -259,6 +297,7 @@ const readWedding = async (id: string, form: FormData, previous?: Invitation): P
 
   return {
     design,
+    pdf,
     occasion,
     language,
     blessing: readBlessing(form, language),
@@ -281,11 +320,42 @@ const readWedding = async (id: string, form: FormData, previous?: Invitation): P
   };
 };
 
-const readers = { wedding: readWedding, birthday: readBirthday, babyshower: readShower };
+/** A small occasion card: a few lines, one or two pages. */
+const readOccasionCard = async (_id: string, form: FormData): Promise<OccasionCard> => {
+  const language = findLanguage(form.get('language'));
+  const template = findCardTemplate(form.get('template'));
+  const category = findCategory(template.category)!;
+  const startsAt = moment(text(form, 'startsAt', 16), 'the party');
+  if (Date.parse(startsAt) < Date.now()) throw new FormProblem('The date is in the past.');
+  const schedule = lines(form, 'schedule') ?? [];
+  const page2 = Boolean(form.get('page2')) || schedule.length > 0;
+  return {
+    occasion: 'card',
+    category: category.id,
+    template: template.id,
+    language,
+    title: required(form, 'title', category.nameLabel.toLowerCase(), 50),
+    detail: text(form, 'detail', 60) || undefined,
+    message: text(form, 'message', 160) || undefined,
+    startsAt,
+    special: text(form, 'special', 60) || undefined,
+    dressCode: text(form, 'dressCode', 60) || undefined,
+    schedule,
+    contacts: lines(form, 'contacts') ?? [],
+    page2,
+    ...readPlace(form),
+    hosts: text(form, 'hosts', 80),
+    story: [],
+    photos: [],
+    rsvpBy: replyDate(form, startsAt),
+  };
+};
+
+const readers = { wedding: readWedding, birthday: readBirthday, babyshower: readShower, card: readOccasionCard };
 
 export const readInvitation = async (id: string, form: FormData, previous?: Invitation): Promise<Invitation> => {
   const sent = form.get('occasion');
-  const kind = sent === 'birthday' || sent === 'babyshower' ? sent : 'wedding';
+  const kind = sent === 'birthday' || sent === 'babyshower' || sent === 'card' ? sent : 'wedding';
   if (previous && kindOf(previous) !== kind) {
     throw new FormProblem('An invitation cannot be changed to another kind. Please make a new one.');
   }
@@ -295,7 +365,11 @@ export const readInvitation = async (id: string, form: FormData, previous?: Invi
 /** Deletes pictures that the saved invitation no longer shows. */
 export const dropUnusedPhotos = async (id: string, data: Invitation) => {
   const used = new Set(
-    [...data.story.map((chapter) => chapter.image), ...data.photos.map((photo) => photo.src)].map((src) =>
+    [
+      ...data.story.map((chapter) => chapter.image),
+      ...data.photos.map((photo) => photo.src),
+      ...(isWedding(data) ? Object.values(data.pdf?.photos ?? {}) : []),
+    ].map((src) =>
       src?.split('/').pop(),
     ),
   );

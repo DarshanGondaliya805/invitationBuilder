@@ -1,10 +1,33 @@
 import { occasionOf } from '@/invitations/occasion';
-import { isWedding, kindOf, type Invitation } from '@/invitations/types';
+import { isOccasionCard, isWedding, kindOf, type Invitation } from '@/invitations/types';
 
-export type PlanId = 'classic' | 'celebration' | 'royal';
+export type PlanId = 'classic' | 'celebration' | 'royal' | 'pdf' | 'photo' | 'card';
+
+/** The second service: only the PDF, nothing hosted. */
+export const PDF_PLAN = { id: 'pdf' as const, name: 'PDF invitation', price: 79 };
+
+/** The PDF with the couple's own photos. */
+export const PHOTO_PLAN = { id: 'photo' as const, name: 'Photo PDF invitation', price: 99 };
+
+/** The small one or two page cards: birthday, anniversary, opening and the rest. */
+export const CARD_PLAN = { id: 'card' as const, name: 'Occasion card PDF', price: 29 };
+
+/** The plan of a PDF-only card, by its kind and edition. */
+export const pdfPlanOf = (data: Invitation) =>
+  isOccasionCard(data) ? CARD_PLAN : isWedding(data) && data.pdf?.edition === 'photo' ? PHOTO_PLAN : PDF_PLAN;
+
+/** True for every product that is only a PDF: the wedding PDFs and the small cards. */
+export const isPdfProduct = (data: Invitation) => isPdfOnly(data) || isOccasionCard(data);
+
+/** True for a card the customer bought as a PDF only. */
+export const isPdfOnly = (data: Invitation) => isWedding(data) && Boolean(data.pdf);
+
+/** What a plan costs in rupees. */
+export const priceOf = (id: PlanId) =>
+  id === 'pdf' ? PDF_PLAN.price : id === 'photo' ? PHOTO_PLAN.price : id === 'card' ? CARD_PLAN.price : planOf(id).price;
 
 type Plan = {
-  id: PlanId;
+  id: Exclude<PlanId, 'pdf' | 'photo' | 'card'>;
   name: string;
   /** One-time price in rupees. */
   price: number;
@@ -51,7 +74,7 @@ export const findPlan = (id: unknown) => plans.find((plan) => plan.id === id);
 export const planOf = (id: string | null | undefined) => findPlan(id) ?? plans[plans.length - 1];
 
 export const includesFor = (plan: Plan, data: Invitation) =>
-  ({ wedding: plan.includes, birthday: plan.birthdayIncludes, babyshower: plan.showerIncludes })[kindOf(data)];
+  ({ wedding: plan.includes, birthday: plan.birthdayIncludes, babyshower: plan.showerIncludes, card: plan.includes })[kindOf(data)];
 
 /** The customer's details, cut down to what their plan shows. */
 export const applyPlan = (data: Invitation, { has }: Plan): Invitation => {

@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { hostsFirst } from '@/invitations/kankotri';
-import { isBirthday, isWedding, mainTime, type Invitation } from '@/invitations/types';
+import { isBirthday, isOccasionCard, isWedding, mainTime, type Invitation } from '@/invitations/types';
 import { draftExpiry, linkExpiry } from './expiry';
 
 /** Set DATA_DIR on a server where saved files must live outside the app folder. */
@@ -116,9 +116,11 @@ export const publish = (invitation: StoredInvitation, plan: string) => {
   const { data } = invitation;
   const names = isWedding(data)
     ? [hostsFirst(data).bride.name, hostsFirst(data).groom.name]
-    : isBirthday(data)
-      ? [data.child, 'birthday']
-      : [data.mother, 'baby shower'];
+    : isOccasionCard(data)
+      ? [data.title, data.category]
+      : isBirthday(data)
+        ? [data.child, 'birthday']
+        : [data.mother, 'baby shower'];
   const words = names.map(slugPart).filter(Boolean).join('-') || 'invitation';
   db()
     .prepare('UPDATE invitations SET slug = ?, pin = ?, expires_at = ?, plan = ? WHERE id = ? AND slug IS NULL')

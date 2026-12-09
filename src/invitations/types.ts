@@ -1,5 +1,6 @@
 import type { Language } from './copy';
 import type { DesignId } from './designs';
+import type { CardCategoryId, CardTemplateId } from './cards';
 import type { Occasion } from './occasion';
 
 export type EventKind =
@@ -83,8 +84,30 @@ type Shared = {
   card?: FamilyCard;
 };
 
+/** The painted card behind a PDF. Royal and Floral also belong to the animated designs. */
+export type KankotriTheme = 'royal' | 'floral' | 'bandhani' | 'kutch' | 'pichwai';
+
+/** The choices a customer makes for a PDF-only invitation. */
+export type PdfOptions = {
+  template: KankotriTheme;
+  /** A colour for the big words, or 'auto' for the template's own. */
+  ink: string;
+  /** Which of the optional pages to print. */
+  pages: { family: boolean; programme: boolean; photos: boolean };
+  /** Missing means the standard PDF. The photo edition adds the couple's own pictures. */
+  edition?: 'photo';
+  /** Saved photo paths, for the photo edition. */
+  photos?: { couple?: string; bride?: string; groom?: string };
+  /** The shape the photos are cut to. */
+  shape?: 'arch' | 'round' | 'soft';
+  /** Show Ganesha on the front. Missing means yes. */
+  ganesh?: boolean;
+};
+
 /** Everything a couple types into the form. Their designs only read from this. */
 export type WeddingInvitation = Shared & {
+  /** Present when the customer bought only the PDF. */
+  pdf?: PdfOptions;
   /** Missing means Royal Palace. */
   design?: DesignId;
   /** Missing means wedding. */
@@ -123,16 +146,41 @@ export type BabyShowerInvitation = Shared & {
   dressCode?: string;
 };
 
-export type Invitation = WeddingInvitation | BirthdayInvitation | BabyShowerInvitation;
+/** A small one or two page PDF card: birthday, anniversary, opening, housewarming, puja, party. */
+export type OccasionCard = Shared & {
+  occasion: 'card';
+  category: CardCategoryId;
+  template: CardTemplateId;
+  /** The main name: the child, the couple, the shop, the family. */
+  title: string;
+  /** The small line under it: age, years together, what the shop sells. */
+  detail?: string;
+  /** A line from the host. */
+  message?: string;
+  startsAt: string;
+  /** The category's extra line, such as the chief guest or the muhurat. */
+  special?: string;
+  dressCode?: string;
+  /** The second page: times and what happens. Empty means one page. */
+  schedule: string[];
+  contacts: string[];
+  /** Add the second page with the programme and a map code. */
+  page2: boolean;
+};
+
+export type Invitation = WeddingInvitation | BirthdayInvitation | BabyShowerInvitation | OccasionCard;
 
 export const isBirthday = (data: Invitation): data is BirthdayInvitation => data.occasion === 'birthday';
 
 export const isBabyShower = (data: Invitation): data is BabyShowerInvitation => data.occasion === 'babyshower';
 
+export const isOccasionCard = (data: Invitation): data is OccasionCard => data.occasion === 'card';
+
 export const isWedding = (data: Invitation): data is WeddingInvitation => 'weddingAt' in data;
 
 /** Which of the three forms made this invitation. */
-export const kindOf = (data: Invitation) => (isBirthday(data) ? 'birthday' : isBabyShower(data) ? 'babyshower' : 'wedding');
+export const kindOf = (data: Invitation) =>
+  isOccasionCard(data) ? 'card' : isBirthday(data) ? 'birthday' : isBabyShower(data) ? 'babyshower' : 'wedding';
 
 /** When the celebration the link was made for starts. */
 export const mainTime = (data: Invitation) => (isWedding(data) ? data.weddingAt : data.startsAt);
